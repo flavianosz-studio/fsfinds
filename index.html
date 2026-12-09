@@ -133,7 +133,7 @@ input[type=range]{accent-color:#E5202F}
 
   <section style="max-width:1180px;margin:0 auto;padding:40px 20px;display:flex;flex-direction:column;gap:22px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
-      <div style="display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.035em">Latest finds</h2><p style="margin:0;color:#A1A0A6;font-size:15px">Fresh from the partner sellers</p></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.035em">Latest finds</h2><p style="margin:0;color:#A1A0A6;font-size:15px">The newest finds</p></div>
       <div style="display:flex;gap:4px;overflow-x:auto;background:#151518;border:1px solid #232327;border-radius:14px;padding:4px;max-width:100%">
         <sc-for list="{{ homeTabs }}" as="c" hint-placeholder-count="7">
           <button onClick="{{ c.select }}" style="flex:none;border:none;background:{{ c.bg }};color:{{ c.fg }};padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s,color .25s" style-active="transform:scale(.94)">{{ c.label }}</button>

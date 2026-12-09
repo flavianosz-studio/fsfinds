@@ -6,7 +6,7 @@ const D={
 'Home':'Início','Shop':'Loja','Sellers':'Vendedores','Tools':'Ferramentas','Account':'Conta','Saved':'Salvos',
 'Shop by category':'Compre por categoria','Browse the verified collections':'Navegue pelas coleções verificadas',
 'Partner sellers':'Vendedores parceiros',"Stores I've ordered from and work with directly":'Lojas onde já comprei e com quem trabalho diretamente',
-'All sellers →':'Todos os vendedores →','Latest finds':'Últimos finds','Fresh from the partner sellers':'Novidades dos vendedores parceiros',
+'All sellers →':'Todos os vendedores →','Latest finds':'Últimos finds','The newest finds':'Novidades dos achados',
 'View all finds →':'Ver todos os finds →','Free haul tools':'Ferramentas grátis','Check, size and track before and after you buy':'Confira, escolha o tamanho e rastreie antes e depois de comprar',
 'How it works':'Como funciona','Your first haul in three steps':'Sua primeira compra em três passos','Questions':'Perguntas frequentes',
 'Verified finds':'Finds verificados','QC photos':'Fotos de QC',
