@@ -58,7 +58,7 @@ input[type=range]{accent-color:#E5202F}
       <div style="margin-left:auto;display:flex;gap:6px">
         <button onClick="{{ toggleLang }}" style="width:42px;height:42px;border:1px solid #232327;background:#151518;color:#F5F4F2;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center"><iconify-icon icon="{{ otherFlag }}" style="font-size:22px;border-radius:3px;overflow:hidden;display:block"></iconify-icon></button>
         <button onClick="{{ accountClick }}" style="width:42px;height:42px;border:1px solid #232327;background:{{ avatarBg }};color:#fff;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">{{ avatarText }}</button>
-        <button onClick="{{ openSearch }}" style="width:42px;height:42px;border:1px solid #232327;background:#151518;color:#F5F4F2;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer">Find</button>
+        <button onClick="{{ openSearch }}" title="Search" aria-label="Search" style="width:42px;height:42px;flex:none;border:1px solid #232327;background:#151518;color:#F5F4F2;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><iconify-icon icon="ph:magnifying-glass-bold" style="font-size:18px"></iconify-icon></button>
         <sc-if value="{{ isGuest }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openSignUp }}" style="height:42px;border:none;cursor:pointer;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:#E5202F;color:#fff;font-size:13px;font-weight:700">Register</button></sc-if>
       </div>
     </sc-if>
@@ -619,6 +619,12 @@ input[type=range]{accent-color:#E5202F}
       <img src="assets/fs-logo.png" alt="" style="position:relative;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 14px 30px rgba(229,32,47,.6))">
       <h2 style="position:relative;margin:0;font-family:'Sora',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.04em;line-height:1.1">Coupons for your first haul</h2>
       <p style="position:relative;margin:0;font-size:14px;line-height:1.6;color:#A1A0A6">Create your free {{ agentName }} account through FSFINDS and the new-account coupons are added for when your parcel ships.</p>
+      <div style="position:relative;width:100%;display:flex;flex-direction:column;gap:10px;text-align:left;background:#0B0B0D;border:1px solid #2A2A30;border-radius:16px;padding:14px 16px">
+        <span style="display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px"><iconify-icon icon="ph:gift-fill" style="font-size:18px;color:#E5202F"></iconify-icon>Signing Bonus</span>
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:34px;height:34px;flex:none;border-radius:10px;background:rgba(229,32,47,.14);color:#FF5A64;display:flex;align-items:center;justify-content:center"><iconify-icon icon="ph:ticket" style="font-size:18px"></iconify-icon></span><span style="font-size:14px;font-weight:600;color:#F5F4F2">500 CNY</span></div>
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:34px;height:34px;flex:none;border-radius:10px;background:rgba(229,32,47,.14);color:#FF5A64;display:flex;align-items:center;justify-content:center"><iconify-icon icon="ph:package" style="font-size:18px"></iconify-icon></span><span style="font-size:14px;font-weight:600;color:#F5F4F2">3kg free shipping</span></div>
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:34px;height:34px;flex:none;border-radius:10px;background:rgba(229,32,47,.14);color:#FF5A64;display:flex;align-items:center;justify-content:center"><iconify-icon icon="ph:coins" style="font-size:18px"></iconify-icon></span><span style="font-size:14px;font-weight:600;color:#F5F4F2">10000 Points (1 CNY = 100 Points)</span></div>
+      </div>
       <div style="position:relative;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0B0B0D;border:1px dashed #E5202F;border-radius:14px;padding:12px 12px 12px 16px">
         <div style="display:flex;flex-direction:column;gap:2px;text-align:left"><span style="font-size:11px;color:#A1A0A6">Your code</span><span style="font-family:'Sora',sans-serif;font-weight:800;font-size:19px;letter-spacing:.04em">{{ couponCode }}</span></div>
         <button onClick="{{ copyCoupon }}" style="border:none;background:{{ couponBtnBg }};color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;min-width:84px;transition:background .2s" style-active="transform:scale(.92)">{{ couponCopyLabel }}</button>
@@ -631,7 +637,7 @@ input[type=range]{accent-color:#E5202F}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;agentName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;CSSBuy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Affiliate&quot;},&quot;promoCode&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;FSFINDS&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Affiliate&quot;},&quot;signupLink&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://cssb.uy/24Fo&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Affiliate&quot;},&quot;supabaseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Supabase&quot;},&quot;supabaseAnonKey&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Supabase&quot;},&quot;qcApiUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;QC data&quot;},&quot;showCouponPopup&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;agentName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;CSSBuy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Affiliate&quot;},&quot;promoCode&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;FSFINDS&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Affiliate&quot;},&quot;signupLink&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://cssbuy.com/fsfinds&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Affiliate&quot;},&quot;supabaseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Supabase&quot;},&quot;supabaseAnonKey&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Supabase&quot;},&quot;qcApiUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;QC data&quot;},&quot;showCouponPopup&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;}}">
 const CAT_ICONS={shoes:'ph:sneaker-move-duotone',tops:'ph:t-shirt-duotone',hoodies:'ph:hoodie-duotone',pants:'ph:pants-duotone',outerwear:'ph:coat-hanger-duotone',accessories:'ph:handbag-duotone'};
 const CATS=[['all','All'],['shoes','Shoes'],['tops','Tops'],['hoodies','Hoodies'],['pants','Pants'],['outerwear','Outerwear'],['accessories','Accessories']];
 // Edit sellers/products here. Optional per product: image:'https://…', qcPhotos:['https://…',…]
@@ -725,7 +731,7 @@ const sourceUrl=(p,id)=>p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`
 
 class Component extends DCLogic {
   state={page:'home',prev:'home',cat:'all',homeCat:'all',query:'',sort:'featured',sellerFilter:'all',sellerId:null,productId:null,tool:'track',...fsParse(),
-    favs:JSON.parse(localStorage.getItem('fsf_favs')||'[]'),favSellers:JSON.parse(localStorage.getItem('fsf_fav_sellers')||'[]'),user:null,auth:null,lang:(()=>{try{return localStorage.getItem('fsf_lang')||'en';}catch(e){return 'en';}})(),aEmail:'',aPw:'',aBusy:false,aMsg:'',aErr:'',acctTab:'finds',recent:JSON.parse(localStorage.getItem('fsf_tracks')||'[]'),
+    favs:JSON.parse(localStorage.getItem('fsf_favs')||'[]'),favSellers:JSON.parse(localStorage.getItem('fsf_fav_sellers')||'[]'),user:null,auth:null,lang:(()=>{try{return localStorage.getItem('fsf_lang_v2')||'pt';}catch(e){return 'pt';}})(),aEmail:'',aPw:'',aBusy:false,aMsg:'',aErr:'',acctTab:'finds',recent:JSON.parse(localStorage.getItem('fsf_tracks')||'[]'),
     faqOpen:0,popup:false,w:window.innerWidth,scrolled:false,hoverSeller:null,hoverTool:null,toast:'',toastOn:false,count:0,thumb:0,stepsOn:false,
     searchOpen:false,searchQ:'',
     trackInput:'',trackNum:'',trackError:false,qcInput:'',qc:{},convInput:'',conv:[],convBad:'',copied:null,unit:'metric',
@@ -779,7 +785,7 @@ class Component extends DCLogic {
     this.onScroll=()=>{const s=window.scrollY>12;if(s!==this.state.scrolled)this.setState({scrolled:s});};window.addEventListener('scroll',this.onScroll,{passive:true});
     this.onKey=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.openSearch();}else if(this.state.lb!=null&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=this.lbCount||1;this.setState(s=>({lb:(s.lb+(e.key==='ArrowRight'?1:-1)+n)%n}));}else if(e.key==='Escape'){if(this.state.lb!=null)this.setState({lb:null});else if(this.state.searchOpen)this.setState({searchOpen:false});else if(this.state.popup)this.closePopup();}else if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();this.openSearch();}};
     window.addEventListener('keydown',this.onKey);
-    if((SETTINGS.showCouponPopup??this.props.showCouponPopup??true)&&!localStorage.getItem('fsf_popup_seen'))this.t=setTimeout(()=>this.setState({popup:true}),2500);
+    if((SETTINGS.showCouponPopup??this.props.showCouponPopup??true)&&!localStorage.getItem('fsf_popup_seen'))this.t=setTimeout(()=>this.setState({popup:true}),700);
     const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1500);this.setState({count:1-Math.pow(1-k,3)});if(k<1)this.raf=requestAnimationFrame(tick);};this.raf=requestAnimationFrame(tick);
     this.t2=setTimeout(()=>this.setState({stepsOn:true}),700);
   }
@@ -833,7 +839,7 @@ class Component extends DCLogic {
   enter(fn){return e=>{if(e.key==='Enter')fn();};}
   renderVals(){
     const st=this.state,agent=this.agentName(),code=this.code();
-    const signupLink=SETTINGS.signupLink||this.props.signupLink||'https://cssb.uy/24Fo';
+    const _sl=SETTINGS.signupLink&&!/24Fo/.test(SETTINGS.signupLink)?SETTINGS.signupLink:'';const signupLink=_sl||'https://cssbuy.com/fsfinds';
     this.routeTick();
     const page=st.page,mobile=st.w<1100,w=st.w;
     const active=p=>page===p||(p==='sellers'&&page==='seller')||(p==='shop'&&page==='product');

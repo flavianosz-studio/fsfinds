@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/bio",
+      "destination": "/bio.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },

@@ -60,7 +60,7 @@ select option{background:#151518;color:#F5F4F2}
     <header style="position:sticky;top:0;z-index:20;background:rgba(11,11,13,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1E1E22;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}"><img src="assets/fs-logo.png" alt="" style="width:34px;height:34px;object-fit:contain"></sc-if>
       <div style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:160px"><span style="font-family:'Sora',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em">{{ pageTitle }}</span><span style="font-size:13px;color:#A1A0A6">{{ pageSub }}</span></div>
-      <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ showRange }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           
           <div style="display:flex;background:#151518;border:1px solid #2A2A30;border-radius:12px;padding:3px"><sc-for list="{{ ranges }}" as="r"><button onClick="{{ r.select }}" style="border:none;background:{{ r.bg }};color:{{ r.fg }};padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s">{{ r.label }}</button></sc-for></div>
@@ -126,6 +126,34 @@ select option{background:#151518;color:#F5F4F2}
           </div>
         </sc-for>
         <sc-if value="{{ noCountries }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#6E6D73">No visits yet.</span></sc-if>
+      </div>
+    </div>
+
+    <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:700;font-size:16px"><iconify-icon icon="ph:link-simple-bold" style="color:#E5202F"></iconify-icon>Bio page · /bio</span>
+        <button onClick="{{ goBio }}" style="display:flex;align-items:center;gap:6px;border:1px solid #2A2A30;background:#0B0B0D;color:#F5F4F2;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer" style-hover="border-color:#E5202F">See details<iconify-icon icon="ph:arrow-right"></iconify-icon></button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <sc-for list="{{ bioKpis }}" as="k" hint-placeholder-count="4">
+          <div style="background:#0B0B0D;border:1px solid #232327;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#A1A0A6">{{ k.label }}</span><span style="font-family:'Sora',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.03em">{{ k.value }}</span><span style="font-size:11px;color:{{ k.deltaColor }}">{{ k.delta }}</span></div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ mainCols }};gap:16px">
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <span style="font-size:12px;font-weight:700;color:#6E6D73;text-transform:uppercase;letter-spacing:.08em">Clicks per link</span>
+          <sc-for list="{{ bioLinks }}" as="l" hint-placeholder-count="0">
+            <div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ l.name }}</span><span style="font-weight:700">{{ l.n }}</span></div><div style="height:6px;border-radius:3px;background:#1C1C20;overflow:hidden"><div style="height:100%;width:{{ l.w }};background:#E5202F;border-radius:3px"></div></div></div>
+          </sc-for>
+          <sc-if value="{{ noBioLinks }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6E6D73">No clicks yet.</span></sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <span style="font-size:12px;font-weight:700;color:#6E6D73;text-transform:uppercase;letter-spacing:.08em">Where visitors come from</span>
+          <sc-for list="{{ bioRefs }}" as="r" hint-placeholder-count="0">
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #1C1C20"><span>{{ r.name }}</span><span style="font-weight:700">{{ r.n }}</span></div>
+          </sc-for>
+          <sc-if value="{{ noBioRefs }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6E6D73">No visits yet.</span></sc-if>
+        </div>
       </div>
     </div>
 
@@ -216,6 +244,80 @@ select option{background:#151518;color:#F5F4F2}
         </div>
       </div>
     </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isBio }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:12px;animation:rise .35s ease both">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+      <sc-for list="{{ bioKpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;gap:4px"><span style="font-size:12px;color:#A1A0A6">{{ k.label }}</span><span style="font-family:'Sora',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.03em">{{ k.value }}</span><span style="font-size:11px;color:{{ k.deltaColor }}">{{ k.delta }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Views and clicks</span><div style="display:flex;gap:14px;font-size:12px;color:#A1A0A6"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#3A3A40"></span>Views</span><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#E5202F"></span>Clicks</span></div></div>
+      <div style="height:200px;display:flex;align-items:flex-end;gap:{{ barGap }};border-bottom:1px solid #232327;padding-bottom:2px">
+        <sc-for list="{{ bioChart }}" as="d" hint-placeholder-count="14">
+          <div title="{{ d.tip }}" style="flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-radius:6px" style-hover="background:#1C1C20">
+            <div style="width:45%;max-width:14px;height:{{ d.hv }};background:#3A3A40;border-radius:4px 4px 0 0"></div>
+            <div style="width:45%;max-width:14px;height:{{ d.hc }};background:#E5202F;border-radius:4px 4px 0 0"></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#6E6D73"><span>{{ chartStart }}</span><span>{{ chartEnd }}</span></div>
+    </div>
+    <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow-x:auto">
+      <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Clicks per link</span>
+      <div style="display:grid;grid-template-columns:minmax(160px,1.6fr) 70px 70px 70px;gap:10px;font-size:11px;font-weight:700;color:#6E6D73;text-transform:uppercase;letter-spacing:.06em;min-width:420px"><span>Link</span><span style="text-align:right">Clicks</span><span style="text-align:right">People</span><span style="text-align:right">CTR</span></div>
+      <sc-for list="{{ bioLinks }}" as="l" hint-placeholder-count="0">
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:420px">
+          <div style="display:grid;grid-template-columns:minmax(160px,1.6fr) 70px 70px 70px;gap:10px;align-items:center;font-size:13px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><iconify-icon icon="{{ l.icon }}" style="font-size:16px;color:#FF5A64;flex:none"></iconify-icon><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.name }}</span></span><span style="text-align:right;font-weight:700">{{ l.n }}</span><span style="text-align:right;color:#A1A0A6">{{ l.u }}</span><span style="text-align:right;color:#A1A0A6">{{ l.ctr }}</span></div>
+          <div style="height:6px;border-radius:3px;background:#1C1C20;overflow:hidden"><div style="height:100%;width:{{ l.w }};background:#E5202F;border-radius:3px"></div></div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noBioLinks }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6E6D73">No clicks in this period.</span></sc-if>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ mainCols }};gap:12px">
+      <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0">
+        <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Countries</span>
+        <sc-for list="{{ bioCountries }}" as="c" hint-placeholder-count="0">
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:30px;font-size:11px;font-weight:700;background:#1C1C20;border-radius:6px;padding:3px 0;text-align:center">{{ c.cc }}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span><span style="color:#A1A0A6;font-size:12px">{{ c.c }} clicks</span><span style="font-weight:700;min-width:36px;text-align:right">{{ c.n }}</span><span style="color:#6E6D73;font-size:12px;min-width:36px;text-align:right">{{ c.pct }}</span></div>
+            <div style="height:6px;border-radius:3px;background:#1C1C20;overflow:hidden"><div style="height:100%;width:{{ c.w }};background:#E5202F;border-radius:3px"></div></div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noBioCountries }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6E6D73">No visits in this period.</span></sc-if>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0">
+          <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Where they come from</span>
+          <sc-for list="{{ bioRefs }}" as="r" hint-placeholder-count="0">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid #1C1C20"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span><b>{{ r.n }}</b> <span style="color:#6E6D73;font-size:12px">{{ r.pct }}</span></span></div>
+          </sc-for>
+          <sc-if value="{{ noBioRefs }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6E6D73">No visits in this period.</span></sc-if>
+        </div>
+        <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0">
+          <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Devices</span>
+          <sc-for list="{{ bioDevices }}" as="d" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;align-items:center;gap:8px;font-size:13px"><iconify-icon icon="{{ d.icon }}" style="font-size:16px;color:#A1A0A6"></iconify-icon><span style="flex:1">{{ d.label }}</span><b>{{ d.n }}</b><span style="color:#6E6D73;font-size:12px;min-width:36px;text-align:right">{{ d.pct }}</span></div><div style="height:6px;border-radius:3px;background:#1C1C20;overflow:hidden"><div style="height:100%;width:{{ d.w }};background:#E5202F;border-radius:3px"></div></div></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Recent activity</span><a href="bio" target="_blank" style="font-size:12px;color:#A1A0A6" style-hover="color:#FF5A64">Open /bio ↗</a></div>
+      <div style="display:flex;flex-direction:column;max-height:460px;overflow-y:auto">
+        <sc-for list="{{ bioRecent }}" as="r" hint-placeholder-count="0">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid #1C1C20">
+            <span style="font-size:18px;width:24px;text-align:center;flex:none">{{ r.flag }}</span>
+            <iconify-icon icon="{{ r.icon }}" style="font-size:16px;color:{{ r.color }};flex:none"></iconify-icon>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">{{ r.what }}</span><span style="font-size:11px;color:#6E6D73">{{ r.meta }}</span></div>
+            <span style="font-size:11px;color:#6E6D73;flex:none">{{ r.when }}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noBioRecent }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6E6D73">Nothing yet. Share fsfinds.com/bio on your profiles.</span></sc-if>
+      </div>
+    </div>
   </div>
 </sc-if>
 
@@ -685,8 +787,8 @@ class Component extends DCLogic {
         const cny=+al.price||0,srcId='yla:'+al.id;
         const ex=list.findIndex(p=>p.srcId===srcId);
         const base={name:al.name.trim(),price:+(cny/7.1).toFixed(2),priceCny:cny,platform:'Taobao',itemId:idm?idm[1]:'',image:cover?cover.url:null,photos:rest,desc,badge:al.tag||''};
-        if(ex>=0){list[ex]={...list[ex],...base};updated++;}
-        else{list.unshift({id:'p'+(t+i).toString(36),cat,seller:st.bulkSeller,kg:0,qcPhotos:[],qc:0,featured:false,buyUrl:'',createdAt:t+i,srcId,...base});added++;}});
+        const cs=(JSON.stringify(al).match(/https?:\/\/cssb\.uy\/[A-Za-z0-9]+/)||[])[0]||'';if(ex>=0){list[ex]={...list[ex],...base,buyUrl:list[ex].buyUrl||cs};updated++;}
+        else{list.unshift({id:'p'+(t+i).toString(36),cat,seller:st.bulkSeller,kg:0,qcPhotos:[],qc:0,featured:false,buyUrl:cs,createdAt:t+i,srcId,...base});added++;}});
       db.products=list;this.saveDb(db,`${added} added · ${updated} updated from ylasport.site`);this.setState({drawer:null,ylaBusy:false});}
     catch(e){this.setState({ylaBusy:false,formError:e.message});}}
   saveDrawer(){const st=this.state,db={...st.db};
@@ -724,6 +826,27 @@ class Component extends DCLogic {
     const visits=cur.filter(e=>e.type==='visit');const cm={};visits.forEach(e=>{const k=e.cc||'??';cm[k]=cm[k]||{cc:e.cc||'—',name:e.country||'Unknown',n:0};cm[k].n++;});
     const cl=Object.values(cm).sort((a,b)=>b.n-a.n).slice(0,8),cmax=cl[0]?cl[0].n:1,vt=visits.length||1;
     const countries=cl.map(c=>({...c,n:fmt(c.n),pct:Math.round(c.n/vt*100)+'%',w:(c.n/cmax*100)+'%'}));
+    const bv=cur.filter(e=>e.type==='bio_view'),bcl=cur.filter(e=>e.type==='bio_click'),bvp=prev.filter(e=>e.type==='bio_view');
+    const BL={cssbuy:'CSSBuy sign-up',discord:'Discord',site:'Shop / finds',qc:'QC finder',tutorial:'Tutorial',track:'Tracker',instagram:'Instagram icon',tiktok:'TikTok icon',youtube:'YouTube icon',whatsapp:'WhatsApp icon'};
+    const BLI={cssbuy:'ph:user-plus',discord:'ic:baseline-discord',site:'ph:storefront',qc:'ph:camera',tutorial:'ph:play-circle',track:'ph:package',instagram:'mdi:instagram',tiktok:'ic:baseline-tiktok',youtube:'mdi:youtube',whatsapp:'mdi:whatsapp'};
+    const bdd=delta(bv.length,bvp.length);
+    const bioKpis=[['Bio views',fmt(bv.length),bdd.d,bdd.c],['Unique visitors',fmt(uniq(bv)),'',''],['Link clicks',fmt(bcl.length),bv.length?Math.round(bcl.length/bv.length*100)+'% of views':'',''],['CSSBuy clicks',fmt(bcl.filter(e=>e.link==='cssbuy').length),'','']].map(([label,value,d,c])=>({label,value,delta:d,deltaColor:c||'#A1A0A6'}));
+    const lm={};bcl.forEach(e=>{const k=e.link?'l:'+e.link:'s:'+(e.seller||'?');lm[k]=(lm[k]||0)+1;});
+    const bl=Object.entries(lm).sort((x,y)=>y[1]-x[1]).slice(0,8),blmax=bl[0]?bl[0][1]:1;
+    const bioName=e=>{if(e.link)return BL[e.link]||e.link;const s=(st.db.sellers||[]).find(x=>String(x.id)===String(e.seller));return s?s.name:'Seller';};
+    const bvu=uniq(bv)||1;
+    const bioLinks=bl.map(([k,n])=>{const id=k.slice(2);const s=k[0]==='s'&&(st.db.sellers||[]).find(x=>String(x.id)===id);const ev=bcl.filter(e=>(k[0]==='l'?e.link===id:String(e.seller)===id));return{name:k[0]==='l'?(BL[id]||id):(s?s.name:'Seller'),icon:k[0]==='l'?(BLI[id]||'ph:link'):'ph:storefront',n:fmt(n),u:fmt(uniq(ev)),ctr:Math.round(uniq(ev)/bvu*100)+'%',w:(n/blmax*100)+'%'};});
+    const bbins=Array.from({length:nb},(_,i)=>({v:0,c:0,start:from+i*bucket}));bv.forEach(e=>{bbins[Math.min(nb-1,Math.floor((e.t-from)/bucket))].v++;});bcl.forEach(e=>{bbins[Math.min(nb-1,Math.floor((e.t-from)/bucket))].c++;});
+    const bmx=Math.max(1,...bbins.map(x=>Math.max(x.v,x.c)));
+    const bioChart=bbins.map(x=>({hv:(x.v/bmx*100).toFixed(1)+'%',hc:(x.c/bmx*100).toFixed(1)+'%',tip:fd(x.start)+' · '+x.v+' views · '+x.c+' clicks'}));
+    const bcm={};bv.forEach(e=>{const k=e.cc||'??';bcm[k]=bcm[k]||{cc:e.cc||'—',name:e.country||'Unknown',n:0,c:0};bcm[k].n++;});bcl.forEach(e=>{const k=e.cc||'??';if(bcm[k])bcm[k].c++;});
+    const bcl2=Object.values(bcm).sort((x,y)=>y.n-x.n).slice(0,12),bcmax=bcl2[0]?bcl2[0].n:1,bvt=bv.length||1;
+    const bioCountries=bcl2.map(c=>({cc:c.cc,name:c.name,n:fmt(c.n),c:fmt(c.c),pct:Math.round(c.n/bvt*100)+'%',w:(c.n/bcmax*100)+'%'}));
+    const bdm={mobile:0,tablet:0,desktop:0};bv.forEach(e=>{if(bdm[e.dev]!=null)bdm[e.dev]++;});
+    const bioDevices=[['mobile','Mobile','ph:device-mobile'],['tablet','Tablet','ph:device-tablet'],['desktop','Desktop','ph:desktop']].map(([k,l,ic])=>({label:l,icon:ic,n:fmt(bdm[k]),pct:Math.round(bdm[k]/bvt*100)+'%',w:Math.round(bdm[k]/bvt*100)+'%'}));
+    const fl=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>127397+ch.charCodeAt(0))):'🌐';
+    const bioRecent=cur.filter(e=>e.type==='bio_view'||e.type==='bio_click').slice(-40).reverse().map(e=>({flag:fl(e.cc),what:e.type==='bio_view'?'Opened the bio':'Clicked '+bioName(e),icon:e.type==='bio_view'?'ph:eye':'ph:cursor-click',color:e.type==='bio_view'?'#A1A0A6':'#FF5A64',meta:[e.country||'Unknown',e.dev,e.ref||'direct'].filter(Boolean).join(' · '),when:ago(e.t)+' ago'}));
+    const brm={};bv.forEach(e=>{const r=e.ref||'direct';brm[r]=(brm[r]||0)+1;});const bioRefs=Object.entries(brm).sort((x,y)=>y[1]-x[1]).slice(0,8).map(([name,n])=>({name,n:fmt(n),pct:Math.round(n/(bv.length||1)*100)+'%'}));
     const byP={};cur.forEach(e=>{if(!e.id)return;byP[e.id]=byP[e.id]||{v:0,c:0};if(e.type==='view')byP[e.id].v++;if(e.type==='buy')byP[e.id].c++;});
     const sName=id=>(db.sellers.find(s=>s.id===id)||{}).name||'No seller';
     const topFinds=db.products.map(p=>({p,...(byP[p.id]||{v:0,c:0})})).sort((a,b)=>b.c-a.c||b.v-a.v).slice(0,8).map((x,i)=>({rank:i+1,name:x.p.name,seller:sName(x.p.seller),views:fmt(x.v),clicks:fmt(x.c),ctr:x.v?Math.round(x.c/x.v*100)+'%':'—',edit:()=>this.openFind(x.p)}));
@@ -767,18 +890,18 @@ class Component extends DCLogic {
     const efUploadPhotos=e=>{const fs=[...(e.target.files||[])];e.target.value='';if(!fs.length)return;this.uploadMany(fs,efFolder+'/photos').then(us=>us.length&&this.setState(S=>({ef:{...S.ef,photosText:[(S.ef.photosText||'').trim(),...us].filter(Boolean).join('\n')}})));};
     const efUploadQc=e=>{const fs=[...(e.target.files||[])];e.target.value='';if(!fs.length)return;this.uploadMany(fs,efFolder+'/qc').then(us=>us.length&&this.setState(S=>({ef:{...S.ef,qcText:[(S.ef.qcText||'').trim(),...us].filter(Boolean).join('\n')}})));};
     // settings
-    const sd=st.settingsDraft||{agentName:db.settings.agentName||'CSSBuy',promoCode:db.settings.promoCode||'FSFINDS',signupLink:db.settings.signupLink||'https://cssb.uy/24Fo',adminPassword:db.settings.adminPassword||'',showCouponPopup:db.settings.showCouponPopup??true,doppelUrl:db.settings.doppelUrl||''};
+    const sd=st.settingsDraft||{agentName:db.settings.agentName||'CSSBuy',promoCode:db.settings.promoCode||'FSFINDS',signupLink:(db.settings.signupLink&&!/24Fo/.test(db.settings.signupLink)?db.settings.signupLink:'https://cssbuy.com/fsfinds'),adminPassword:db.settings.adminPassword||'',showCouponPopup:db.settings.showCouponPopup??true,doppelUrl:db.settings.doppelUrl||''};
     const setSD=(k,v)=>this.setState(S=>({settingsDraft:{...(S.settingsDraft||sd),[k]:v}}));
     const settingFields=[['agentName','Agent name','text'],['promoCode','Promo code','text'],['signupLink','Sign-up / affiliate link','text'],['doppelUrl','Doppel QC page template (only if Doppel gives you one with {platform} and {id})','text']].map(([k,l,t])=>({label:l,type:t,value:sd[k],onChange:e=>setSD(k,e.target.value)}));
     const sec=st.section;
-    const navItems=[['dash','Dashboard','ph:chart-line-up',''],['finds','Finds','ph:package',db.products.length],['sellers','Sellers','ph:storefront',db.sellers.length],['users','Members','ph:users-three',st.users.length||''],['qc','QC photos','ph:camera',st.qcPending.length||''],['cats','Categories','ph:squares-four',''],['settings','Settings','ph:gear-six','']].map(([id,l,ic,c])=>({label:l,icon:ic,count:String(c),bg:sec===id?'rgba(229,32,47,.14)':'transparent',fg:sec===id?'#F5F4F2':'#A1A0A6',go:()=>this.setState({section:id})}));
-    const titles={qc:['QC photos','Community uploads and items people searched for'],users:['Members','People who registered on the site'],cats:['Categories','Photos shown on the home page'],dash:['Dashboard','How visitors use FSFINDS'],finds:['Finds',`${db.products.length} finds in the catalog`],sellers:['Sellers',`${db.sellers.length} partner sellers`],settings:['Settings','Affiliate links, password and backups']};
+    const navItems=[['dash','Dashboard','ph:chart-line-up',''],['bio','Bio page','ph:link-simple-bold',''],['finds','Finds','ph:package',db.products.length],['sellers','Sellers','ph:storefront',db.sellers.length],['users','Members','ph:users-three',st.users.length||''],['qc','QC photos','ph:camera',st.qcPending.length||''],['cats','Categories','ph:squares-four',''],['settings','Settings','ph:gear-six','']].map(([id,l,ic,c])=>({label:l,icon:ic,count:String(c),bg:sec===id?'rgba(229,32,47,.14)':'transparent',fg:sec===id?'#F5F4F2':'#A1A0A6',go:()=>this.setState({section:id})}));
+    const titles={bio:['Bio page','Visits and clicks on fsfinds.com/bio'],qc:['QC photos','Community uploads and items people searched for'],users:['Members','People who registered on the site'],cats:['Categories','Photos shown on the home page'],dash:['Dashboard','How visitors use FSFINDS'],finds:['Finds',`${db.products.length} finds in the catalog`],sellers:['Sellers',`${db.sellers.length} partner sellers`],settings:['Settings','Affiliate links, password and backups']};
     const ranges=[[7,'7d'],[30,'30d'],[90,'90d']].map(([v,l])=>({label:l,bg:R===v?'#E5202F':'transparent',fg:R===v?'#fff':'#A1A0A6',select:()=>this.setState({range:v})}));
     return{
       locked:!st.authed&&!st.checking,unlocked:st.authed,email:st.email,onEmail:e=>this.setState({email:e.target.value,pwError:false}),loginError:st.loginErr||'Wrong password.',loginCta:st.busy?'Signing in…':'Sign in',
       loginHint:this.sbUrl()?'Use the admin email and password you created in Supabase.':'Supabase is not connected yet. Local preview password: fsfinds',pw:st.pw,onPw:e=>this.setState({pw:e.target.value,pwError:false}),pwKey:e=>{if(e.key==='Enter')this.login();},login:()=>this.login(),pwError:st.pwError,pwBorder:st.pwError?'#E5202F':'#2A2A30',
       logout:()=>{sessionStorage.removeItem('fsf_admin');if(SB)SB.auth.signOut();this.setState({authed:false});},
-      mobile,desktop:!mobile,navItems,pageTitle:titles[sec][0],pageSub:titles[sec][1],isDash:sec==='dash',isFinds:sec==='finds',isSellers:sec==='sellers',isSettings:sec==='settings',isCats:sec==='cats',isUsers:sec==='users',
+      mobile,desktop:!mobile,navItems,pageTitle:titles[sec][0],pageSub:titles[sec][1],isDash:sec==='dash',isBio:sec==='bio',showRange:sec==='dash'||sec==='bio',goBio:()=>this.setState({section:'bio'}),isFinds:sec==='finds',isSellers:sec==='sellers',isSettings:sec==='settings',isCats:sec==='cats',isUsers:sec==='users',
       ...(()=>{const L=st.live||[];const grp=(f)=>{const m={};L.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
         const pageName=p=>{p=p||'home';if(p==='home'||p==='')return'Home';const s=p.split('?')[0].split('/');const map={shop:'Shop',sellers:s[1]?'Seller page':'Sellers',product:'Product',tools:'Tools · '+(s[1]||'tracker'),account:'Account'};return map[s[0]]||p;};
         const dev=grp(x=>x.dev),devTxt=dev.map(([k,n])=>n+' '+k).join(' · ');
@@ -811,7 +934,7 @@ class Component extends DCLogic {
       showAddFind:sec==='finds',showAddSeller:sec==='sellers',newFind:()=>this.openFind(null),openBulk:()=>this.setState({drawer:'bulk',formError:'',bulkSeller:st.fSeller!=='all'?st.fSeller:(st.bulkSeller||''),bulkCat:st.fCat!=='all'?st.fCat:(st.bulkCat||'tops')}),newSeller:()=>this.openSeller(null),
       ranges,sampleOn,toggleSample:()=>this.setState({sample:!sampleOn}),sampleTrack:sampleOn?'#E5202F':'#3A3A40',sampleKnob:sampleOn?'14px':'2px',
       sampleNote:`Showing sample data mixed with ${real.length} real events from this browser. Turn it off to see only real activity.`,
-      kpis,kpiCols:`repeat(${w>=1200?5:w>=700?3:2},minmax(0,1fr))`,mainCols:w>=1100?'minmax(0,1.6fr) minmax(0,1fr)':'minmax(0,1fr)',
+      bioKpis,bioLinks,bioRefs,bioChart,bioCountries,bioDevices,bioRecent,noBioCountries:bioCountries.length===0,noBioRecent:bioRecent.length===0,noBioLinks:bioLinks.length===0,noBioRefs:bioRefs.length===0,kpis,kpiCols:`repeat(${w>=1200?5:w>=700?3:2},minmax(0,1fr))`,mainCols:w>=1100?'minmax(0,1.6fr) minmax(0,1fr)':'minmax(0,1fr)',
       chart,barGap:nb>40?'1px':'4px',chartStart:fd(from),chartEnd:'Today',countries,noCountries:countries.length===0,topFinds,devices,sources,sellerPerf,recent,noRecent:recent.length===0,
       fq:st.fq,onFq:e=>this.setState({fq:e.target.value}),fSeller:st.fSeller,onFSeller:e=>this.setState({fSeller:e.target.value}),fCat:st.fCat,onFCat:e=>this.setState({fCat:e.target.value}),
       sellerOpts:db.sellers.map(s=>({id:s.id,name:s.name})),catOpts:CATS.map(([id,label])=>({id,label})),findRows,noFinds:findRows.length===0,sellerCards,

@@ -73,7 +73,7 @@ const D={
 'How are the partner sellers chosen?':'Como os vendedores parceiros são escolhidos?','Each seller listed here has been ordered from directly, with consistent QC results and reliable restocks.':'Já comprei diretamente de cada vendedor listado, com QC consistente e reposição confiável.',
 'What does the coupon code do?':'O que o código de cupom faz?','Do I pay FSFINDS anything?':'Eu pago algo para a FSFINDS?',
 'Saved to your list':'Salvo na sua lista','Removed from saved':'Removido dos salvos','Seller saved':'Vendedor salvo','Seller removed':'Vendedor removido','Code copied':'Código copiado','Link copied':'Link copiado','Copied':'Copiado','Signed out':'Você saiu','Account created':'Conta criada','Tracking number copied':'Código de rastreio copiado',
-'Esc':'Esc','Got QC for this item?':'Tem QC deste item?','Share your warehouse photos or videos. They go live after review.':'Compartilhe suas fotos ou vídeos do armazém. Eles entram no ar depois da revisão.','Sign in to share':'Entre para compartilhar','Upload photos':'Enviar fotos','▶ Video':'▶ Vídeo','Search by name or seller':'Buscar por nome ou vendedor','Save seller':'Salvar vendedor','Remove':'Remover','Edit':'Editar'
+'Esc':'Esc','Signing Bonus':'Bônus de cadastro','500 CNY':'500 CNY','3kg free shipping':'3kg de frete grátis','10000 Points (1 CNY = 100 Points)':'10000 pontos (1 CNY = 100 pontos)','Got QC for this item?':'Tem QC deste item?','Share your warehouse photos or videos. They go live after review.':'Compartilhe suas fotos ou vídeos do armazém. Eles entram no ar depois da revisão.','Sign in to share':'Entre para compartilhar','Upload photos':'Enviar fotos','▶ Video':'▶ Vídeo','Search by name or seller':'Buscar por nome ou vendedor','Save seller':'Salvar vendedor','Remove':'Remover','Edit':'Editar'
 };
 const R=[
 [/^(\d+\+?) verified finds listed$/,'$1 finds verificados'],[/^Search (\d+) finds and (\d+) sellers…$/,'Buscar $1 finds e $2 vendedores…'],
@@ -106,11 +106,11 @@ function doNode(n){
 function restore(n){if(n.nodeType===3){if(n.__fsOut===n.data&&n.__fsIn!=null){n.data=n.__fsIn;}n.__fsOut=null;return;}
   if(n.nodeType!==1)return;for(const a of ['placeholder','title','aria-label']){if(n['__fso_'+a]&&n.getAttribute(a)===n['__fso_'+a])n.setAttribute(a,n['__fsi_'+a]);n['__fso_'+a]=null;}
   for(const c of n.childNodes)restore(c);}
-let obs=null,lang='en';
-function set(l){lang=l==='pt'?'pt':'en';try{localStorage.setItem('fsf_lang',lang);}catch(e){}document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+let obs=null,lang='pt';
+function set(l){lang=l==='pt'?'pt':'en';try{localStorage.setItem('fsf_lang_v2',lang);}catch(e){}document.documentElement.lang=lang==='pt'?'pt-BR':'en';
   if(lang==='pt'){doNode(document.body);if(!obs){obs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(doNode);else doNode(m.target);}});
     obs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});}}
   else{if(obs){obs.disconnect();obs=null;}restore(document.body);}}
-function initial(){try{const s=localStorage.getItem('fsf_lang');if(s)return s;}catch(e){}return 'en';}
+function initial(){try{const s=localStorage.getItem('fsf_lang_v2');if(s)return s;}catch(e){}return 'pt';}
 window.FSFI18N={set,get:()=>lang,initial,t:s=>{const o=tr(s);return o==null?s:o;}};
 })();
