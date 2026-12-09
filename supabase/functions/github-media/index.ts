@@ -135,6 +135,109 @@ Deno.serve(async (req) => {
       return json({ saved: saved.length, urls: saved, found: imgs.length, source: host });
     }
 
+
+    // ---------- Weidian import (admin only) ----------
+    if (body.action === "weidian-list" || body.action === "weidian-item") {
+      if (!isAdmin) return json({ error: "Admins only." }, 403);
+      const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
+      const H = { "User-Agent": UA, Referer: "https://weidian.com/", Origin: "https://weidian.com", "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8" };
+      const thor = async (path: string, param: unknown) => {
+        const r = await fetch(`https://thor.weidian.com/${path}?param=${encodeURIComponent(JSON.stringify(param))}`, { headers: H });
+        if (!r.ok) throw new Error(`Weidian returned ${r.status}`);
+        return await r.json();
+      };
+      const img = (s: unknown) => { let u = String(s || ""); if (!u) return ""; if (u.startsWith("//")) u = "https:" + u; return u.split("?")[0]; };
+      const priceOf = (o: Record<string, unknown>) => {
+        for (const k of ["price", "itemPrice", "discountPrice", "salePrice", "minPrice", "itemDiscountPrice", "originPrice"]) {
+          const v = o[k]; if (v == null || v === "") continue;
+          const s = String(v); const n = parseFloat(s.replace(/[^\d.]/g, "")); if (!n) continue;
+          return s.includes(".") ? n : (n >= 2000 ? n / 100 : n);
+        }
+        return 0;
+      };
+      const items = new Map<string, { id: string; title: string; image: string; price: number }>();
+      const walk = (o: unknown) => {
+        if (Array.isArray(o)) { o.forEach(walk); return; }
+        if (!o || typeof o !== "object") return;
+        const x = o as Record<string, unknown>;
+        const id = String(x.itemId ?? x.itemID ?? x.item_id ?? x.vItemId ?? "");
+        const title = String(x.itemName ?? x.itemTitle ?? x.item_name ?? x.title ?? x.name ?? "");
+        if (/^\d{6,}$/.test(id) && title && !items.has(id)) {
+          items.set(id, { id, title: title.trim(), image: img(x.itemImg ?? x.itemMainPic ?? x.img ?? x.imgHead ?? x.image ?? x.pic ?? x.itemImgUrl), price: priceOf(x) });
+        }
+        Object.values(x).forEach(walk);
+      };
+
+      if (body.action === "weidian-list") {
+        const raw = String(body.url || "");
+        const shopId = (raw.match(/(?:userid|userId|shopId|shop_id)=(\d+)/) || raw.match(/shop(\d{6,})\.v\.weidian/) || raw.match(/^(\d{6,})$/) || [])[1];
+        if (!shopId) return json({ error: "Paste a Weidian shop link with userid=…" }, 400);
+        const max = Math.min(Number(body.max) || 200, 500);
+        let lastErr = "";
+        const tries: [string, (off: number) => unknown][] = [
+          ["decorate/shopDetail.tab.getItemList/1.0", (off) => ({ shopId, tabId: 0, sortOrder: "desc", offset: off, limit: 20, from: "h5", showItemTag: true })],
+          ["decorate/shopDetail.tab.getItemList/1.0", (off) => ({ shopId, tabId: 0, sortOrder: "desc", offset: off, limit: 20 })],
+          ["vshop/getShopItemList/1.0", (off) => ({ shopId, page: Math.floor(off / 20) + 1, limit: 20 })],
+        ];
+        for (const [path, mk] of tries) {
+          try {
+            for (let off = 0; off < max; off += 20) {
+              const before = items.size;
+              walk(await thor(path, mk(off)));
+              if (items.size === before) break;
+            }
+          } catch (e) { lastErr = (e as Error).message; }
+          if (items.size) break;
+        }
+        if (!items.size) {
+          try {
+            const html = await (await fetch(`https://weidian.com/?userid=${shopId}`, { headers: H })).text();
+            for (const m of html.matchAll(/itemI[dD]=(\d{6,})/g)) if (!items.has(m[1])) items.set(m[1], { id: m[1], title: "", image: "", price: 0 });
+          } catch (_) { /* ignore */ }
+        }
+        if (!items.size) return json({ error: "Could not read this Weidian shop" + (lastErr ? " (" + lastErr + ")" : "") + ". Paste the item links in Bulk import instead." }, 502);
+        return json({ shopId, items: [...items.values()].slice(0, max) });
+      }
+
+      // weidian-item: details + photos to GitHub
+      const id = String(body.id || "").replace(/\D/g, "");
+      if (!id) return json({ error: "Missing item id." }, 400);
+      let title = String(body.title || ""), price = Number(body.price) || 0;
+      const pics: string[] = [];
+      const addPic = (s: unknown) => { const u = img(s); if (/geilicdn|weidian/i.test(u) && /\.(jpe?g|png|webp)$/i.test(u) && !pics.includes(u)) pics.push(u); };
+      const grabPics = (o: unknown) => {
+        if (Array.isArray(o)) { o.forEach(grabPics); return; }
+        if (typeof o === "string") { if (/^(https?:)?\/\/.*geilicdn/.test(o)) addPic(o); return; }
+        if (!o || typeof o !== "object") return;
+        Object.values(o as Record<string, unknown>).forEach(grabPics);
+      };
+      if (body.image) addPic(body.image);
+      for (const [path, param] of [["detail/getItemSkuInfo/1.0", { itemId: id }], ["detail/getDetailDesc/1.0", { vItemId: id }]] as [string, unknown][]) {
+        try {
+          const d = await thor(path, param);
+          const r = (d && d.result) || {};
+          if (!title) title = String(r.itemTitle || r.itemName || "");
+          if (!price) { const p = priceOf(r); if (p) price = p; }
+          grabPics(r);
+        } catch (_) { /* ignore */ }
+      }
+      const max = Math.min(Number(body.max) || 8, 15);
+      const folder = String(body.folder || "media/weidian").replace(/[^a-z0-9/_-]/gi, "");
+      const urls: string[] = [];
+      for (const src of pics.slice(0, max)) {
+        try {
+          const r = await fetch(src, { headers: H });
+          if (!r.ok) continue;
+          const buf = new Uint8Array(await r.arrayBuffer());
+          if (buf.length > 15e6) continue;
+          const ext = (src.split(".").pop() || "jpg").toLowerCase().replace("jpeg", "jpg");
+          const path = `${folder}/${id}/${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 6)}.${ext}`;
+          urls.push((await put(path, encodeBase64(buf), `weidian ${id}`)).url);
+        } catch (_) { /* skip */ }
+      }
+      return json({ id, title, price, images: urls, found: pics.length });
+    }
+
     // ---------- Yupoo import (admin only) ----------
     if (body.action === "yupoo-list" || body.action === "yupoo-album" || body.action === "yupoo-cats") {
       if (!isAdmin) return json({ error: "Admins only." }, 403);
@@ -191,7 +294,9 @@ Deno.serve(async (req) => {
       const tm = html.match(/class="showalbumheader__gallerytitle"[^>]*>([\s\S]*?)</i) || html.match(/<title>([\s\S]*?)<\/title>/i);
       const title = tm ? dec(tm[1]).replace(/\s*[|｜-]\s*[^|｜-]*yupoo.*$/i, "") : "";
       const dm = html.match(/class="showalbumheader__gallerysubtitle[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
-      const desc = dm ? dec(dm[1].replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")) : "";
+      const desc = dm ? dec(dm[1].replace(/<br\s*\/?>/gi, "\n").replace(/<a[^>]+href="([^"]+)"[^>]*>/gi, " $1 ").replace(/<[^>]+>/g, "")) : "";
+      const links: string[] = [];
+      for (const m of html.matchAll(/(?:href="|>|\s)((?:https?:)?\/\/[^"\s<>]*(?:weidian|taobao|tmall|1688|goofish|xianyu|tb\.cn|external\?url=)[^"\s<>]*)/gi)) { const s = dec(m[1]); if (!links.includes(s)) links.push(s.startsWith("//") ? "https:" + s : s); }
       const imgs: string[] = [];
       for (const m of html.matchAll(/data-origin-src="([^"]+)"/gi)) { const s = abs(dec(m[1])); if (!imgs.includes(s)) imgs.push(s); }
       if (!imgs.length) for (const m of html.matchAll(/data-src="(\/\/photo\.yupoo\.com\/[^"]+)"/gi)) { const s = abs(dec(m[1])); if (!imgs.includes(s)) imgs.push(s); }
@@ -210,7 +315,7 @@ Deno.serve(async (req) => {
           urls.push((await put(path, encodeBase64(buf), `yupoo ${albumId}`)).url);
         } catch (_) { /* skip image */ }
       }
-      return json({ id: albumId, title, desc, images: urls, found: imgs.length });
+      return json({ id: albumId, title, desc, links: links.slice(0, 20), images: urls, found: imgs.length });
     }
 
     return json({ error: "Unknown action." }, 400);
