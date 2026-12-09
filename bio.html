@@ -43,7 +43,7 @@ a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
 
     <a href="{{ signupLink }}" target="_blank" rel="noopener" onClick="{{ trackSignup }}" style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:22px;overflow:hidden;border:1px solid #2A2A30;background:#000;color:#F5F4F2;animation:rise .5s .08s ease both;transition:transform .2s,box-shadow .3s,border-color .2s" style-hover="transform:translateY(-3px);border-color:#E5202F;box-shadow:0 24px 60px -24px rgba(229,32,47,.9);color:#F5F4F2">
       <div style="aspect-ratio:1;background:#FDFDFB;display:flex;align-items:center;justify-content:center"><img src="assets/cssbuy-logo.png" alt="CSSBuy" style="width:100%;height:100%;object-fit:cover"></div>
-      <div style="display:flex;align-items:center;justify-content:center;padding:clamp(14px,4vw,28px);text-align:center"><span style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(15px,4.2vw,21px);line-height:1.3;text-wrap:balance">Clique aqui para criar sua conta na CSSBuy e ganhar vários cupons!</span></div>
+      <div style="display:flex;align-items:center;justify-content:center;padding:clamp(14px,4vw,28px);text-align:center"><span style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(15px,4.2vw,21px);line-height:1.3;text-wrap:balance">{{ t.card }}</span></div>
     </a>
 
     <div style="width:100%;display:flex;flex-direction:column;gap:10px;animation:rise .5s .16s ease both">
@@ -57,13 +57,13 @@ a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
             <span style="font-size:15px;font-weight:600;line-height:1.35;text-wrap:pretty">{{ l.title }}</span>
             <sc-if value="{{ l.sub }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ l.sub }}</span></sc-if>
           </div>
-          <button onClick="{{ l.share }}" aria-label="Copiar link" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#6E6D73;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1C1C20;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:18px"></iconify-icon></button>
+          <button onClick="{{ l.share }}" aria-label="{{ t.copy }}" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#6E6D73;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1C1C20;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:18px"></iconify-icon></button>
         </div>
       </sc-for>
     </div>
 
     <sc-if value="{{ hasSellers }}" hint-placeholder-val="{{ false }}">
-      <span style="margin-top:8px;font-size:12px;font-weight:700;color:#6E6D73;letter-spacing:.12em;text-transform:uppercase">Vendedores parceiros</span>
+      <span style="margin-top:8px;font-size:12px;font-weight:700;color:#6E6D73;letter-spacing:.12em;text-transform:uppercase">{{ t.sellers }}</span>
       <div style="width:100%;display:flex;flex-direction:column;gap:10px">
         <sc-for list="{{ sellerLinks }}" as="l" hint-placeholder-count="0">
           <div style="position:relative;display:flex;align-items:center;gap:14px;padding:12px 10px 12px 12px;border-radius:18px;border:1px solid #1E1E23;background:#0F0F12;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px)">
@@ -73,7 +73,7 @@ a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
               <span style="font-size:15px;font-weight:600;line-height:1.35">{{ l.title }}</span>
               <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ l.sub }}</span>
             </div>
-            <button onClick="{{ l.share }}" aria-label="Copiar link" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#6E6D73;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1C1C20;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:18px"></iconify-icon></button>
+            <button onClick="{{ l.share }}" aria-label="{{ t.copy }}" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#6E6D73;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1C1C20;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:18px"></iconify-icon></button>
           </div>
         </sc-for>
       </div>
@@ -83,7 +83,7 @@ a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
   </div>
 
   <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#151518;border:1px solid #2A2A30;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -15px #000;animation:rise .25s ease both">Link copiado</div>
+    <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#151518;border:1px solid #2A2A30;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -15px #000;animation:rise .25s ease both">{{ t.copied }}</div>
   </sc-if>
 </div>
 </x-dc>
@@ -100,35 +100,37 @@ function track(type,data){try{let vid=localStorage.getItem('fsf_vid');if(!vid){v
   const ua=navigator.userAgent||'';if(/Instagram/i.test(ua))ref='instagram.com';else if(/musical_ly|TikTok|BytedanceWebview/i.test(ua))ref='tiktok.com';
   Q.push({type,vid,cc:g.cc||null,country:g.country||null,dev:innerWidth<760?'mobile':innerWidth<1100?'tablet':'desktop',ref,data:data||{}});clearTimeout(qt);qt=setTimeout(flush,1200);}catch(e){}}
 class Component extends DCLogic {
-  state={copied:null,toastOn:false,sellers:[],settings:{}};
+  state={copied:null,toastOn:false,sellers:[],settings:{},lang:(()=>{try{const u=localStorage.getItem('fsf_lang_user');if(u)return u;const g=geo();return g&&g.cc==='US'?'en':'pt';}catch(e){return 'pt';}})()};
+  setLangFromGeo(){try{if(localStorage.getItem('fsf_lang_user'))return;const g=geo();const l=g&&g.cc==='US'?'en':'pt';if(l!==this.state.lang)this.setState({lang:l});document.documentElement.lang=l==='en'?'en':'pt-BR';}catch(e){}}
   componentDidMount(){
     fetch('data/catalog.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j)this.setState({sellers:j.sellers||[],settings:j.settings||{}});}).catch(()=>{});
-    const go=()=>track('bio_view',{});if(geo())go();else fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d&&d.country_code)localStorage.setItem('fsf_geo',JSON.stringify({cc:d.country_code,country:d.country_name}));else fallbackGeo();}).catch(fallbackGeo).finally(go);
+    const go=()=>track('bio_view',{});if(geo())go();else fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d&&d.country_code)localStorage.setItem('fsf_geo',JSON.stringify({cc:d.country_code,country:d.country_name}));else fallbackGeo();}).catch(fallbackGeo).finally(()=>{this.setLangFromGeo();go();});
   }
   track(type,data){track(type,data);}
   copy(url,key){const full=/^https?:/.test(url)?url:new URL(url,location.href).href;
     (navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).catch(()=>{}).finally(()=>{this.setState({copied:key,toastOn:true});clearTimeout(this.t);this.t=setTimeout(()=>this.setState({copied:null,toastOn:false}),1600);});}
   renderVals(){
-    const p=this.props,st=this.state,set=st.settings;
+    const p=this.props,st=this.state,set=st.settings;const en=st.lang==='en';
+    const t=en?{card:'Click here to create your CSSBuy account and get tons of coupons!',sellers:'Favorite sellers',copied:'Link copied',copy:'Copy link'}:{card:'Clique aqui para criar sua conta na CSSBuy e ganhar vários cupons!',sellers:'Vendedores parceiros',copied:'Link copiado',copy:'Copiar link'};
     const code=set.promoCode||'FSFINDS';
     const sl=set.signupLink&&!/24Fo/.test(set.signupLink)?set.signupLink:'';
     const signupLink=sl||p.signupLink||'https://cssbuy.com/fsfinds';
     const socials=[['Instagram','mdi:instagram',p.instagram||'https://www.instagram.com/fsfindsz'],['TikTok','ic:baseline-tiktok',p.tiktok||'https://www.tiktok.com/@fsfindsz'],['YouTube','mdi:youtube',p.youtube||'https://www.youtube.com/@fsfinds'],['Discord','ic:baseline-discord',p.discord||'https://discord.gg/rWN9wENgXu'],['WhatsApp','mdi:whatsapp',p.whatsapp??'']].filter(s=>s[2]).map(([label,icon,url])=>({label,icon,url,click:()=>this.track('bio_click',{link:label.toLowerCase()})}));
     const shareIcon=k=>st.copied===k?'ph:check-bold':'ph:dots-three-vertical-bold';
     const L=[
-      ['discord','Entre na comunidade Fs Finds no Discord','Finds, QCs e dúvidas com a galera',p.discord||'https://discord.gg/rWN9wENgXu','ic:baseline-discord','#5865F2'],
-      ['site','Explore todos os finds no FSFINDS','Planilha com fotos, preços e QC','./shop','ph:storefront-fill','#E5202F'],
-      ['qc','Encontre fotos de QC de qualquer item','Cole o link da Taobao, Weidian ou 1688','https://www.fsfinds.com/tools/qc','ph:camera-fill','#1C1C20'],
-      ['track','Rastreie seu pacote','Acompanhe seu envio em tempo real','https://www.fsfinds.com/tools/tracker','ph:package-fill','#1C1C20'],
+      ['discord',en?'Join the Fs Finds community on Discord':'Entre na comunidade Fs Finds no Discord',en?'Finds, QCs and questions with the crew':'Finds, QCs e dúvidas com a galera',p.discord||'https://discord.gg/rWN9wENgXu','ic:baseline-discord','#5865F2'],
+      ['site',en?'Explore every find on FSFINDS':'Explore todos os finds no FSFINDS',en?'Spreadsheet with photos, prices and QC':'Planilha com fotos, preços e QC','./shop','ph:storefront-fill','#E5202F'],
+      ['qc',en?'Find QC photos for any item':'Encontre fotos de QC de qualquer item',en?'Paste a Taobao, Weidian or 1688 link':'Cole o link da Taobao, Weidian ou 1688','https://www.fsfinds.com/tools/qc','ph:camera-fill','#1C1C20'],
+      ['track',en?'Track your package':'Rastreie seu pacote',en?'Follow your shipment in real time':'Acompanhe seu envio em tempo real','https://www.fsfinds.com/tools/tracker','ph:package-fill','#1C1C20'],
     ];
-    if(p.tutorialUrl)L.push(['tutorial','Tutorial: como comprar pela CSSBuy','Passo a passo do cadastro até a entrega',p.tutorialUrl,'ph:play-circle-fill','#1C1C20']);
+    if(p.tutorialUrl)L.push(['tutorial',en?'Tutorial: how to buy with CSSBuy':'Tutorial: como comprar pela CSSBuy',en?'Step by step from sign-up to delivery':'Passo a passo do cadastro até a entrega',p.tutorialUrl,'ph:play-circle-fill','#1C1C20']);
     const links=L.map(([k,title,sub,url,icon,tile])=>({title,sub,url,target:/^https?:/.test(url)&&!/fsfinds\.com/.test(url)?'_blank':'_self',icon,showIcon:true,code:'',tileBg:tile,img:'none',shareIcon:shareIcon(k),
       click:()=>this.track('bio_click',{link:k}),share:e=>{e.preventDefault();e.stopPropagation();this.copy(url,k);}}));
     const sellerLinks=st.sellers.filter(s=>!s.hidden).map(s=>{
       const url=(s.platform==='Weidian'&&/^\d+$/.test(String(s.shop||'')))?`https://www.cssbuy.com/shop-micro-${s.shop}.html?promotionCode=${code}`:(/^https?:\/\//i.test(s.storeUrl||'')?s.storeUrl:`./sellers/${encodeURIComponent(s.id)}`);
       return{title:s.name,sub:[s.tag,s.platform].filter(Boolean).join(' · '),url,code:s.logo?'':(s.code||s.name.slice(0,2).toUpperCase()),img:/^https?:\/\//i.test(s.logo||'')?`url("${String(s.logo).replace(/["'()\\\s]/g,c=>encodeURIComponent(c))}")`:'none',shareIcon:shareIcon('s'+s.id),
         click:()=>this.track('bio_click',{seller:s.id}),share:e=>{e.preventDefault();e.stopPropagation();this.copy(url,'s'+s.id);}};});
-    return{tagline:p.tagline??'Finds verificados da China · CSSBuy',socials,signupLink,links,sellerLinks,hasSellers:sellerLinks.length>0,toastOn:st.toastOn,
+    return{t,tagline:en?'Verified finds from China · CSSBuy':(p.tagline??'Finds verificados da China · CSSBuy'),socials,signupLink,links,sellerLinks,hasSellers:sellerLinks.length>0,toastOn:st.toastOn,
       trackSignup:()=>{this.track('bio_click',{link:'cssbuy'});this.track('signup',{from:'bio'});}};
   }
 }
