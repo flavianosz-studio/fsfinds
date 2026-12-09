@@ -2,7 +2,9 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0D">
+<meta name="description" content="Verified finds from favorite sellers, with QC photos and full details. Order through CSSBuy.">
 <script>(function(){var m=location.pathname.match(/^(.*?\/fsfinds-site\/)/);var b=m?m[1]:'/';window.FS_BASE=b;document.write('<base href="'+b+'">');})();</script>
 <script src="support.js"></script>
 </head>
@@ -123,8 +125,8 @@ class Component extends DCLogic {
     const links=L.map(([k,title,sub,url,icon,tile])=>({title,sub,url,target:/^https?:/.test(url)&&!/fsfinds\.com/.test(url)?'_blank':'_self',icon,showIcon:true,code:'',tileBg:tile,img:'none',shareIcon:shareIcon(k),
       click:()=>this.track('bio_click',{link:k}),share:e=>{e.preventDefault();e.stopPropagation();this.copy(url,k);}}));
     const sellerLinks=st.sellers.filter(s=>!s.hidden).map(s=>{
-      const url=(s.platform==='Weidian'&&s.shop)?`https://www.cssbuy.com/shop-micro-${s.shop}.html?promotionCode=${code}`:(s.storeUrl||`./sellers/${s.id}`);
-      return{title:s.name,sub:[s.tag,s.platform].filter(Boolean).join(' · '),url,code:s.logo?'':(s.code||s.name.slice(0,2).toUpperCase()),img:s.logo?`url("${s.logo}")`:'none',shareIcon:shareIcon('s'+s.id),
+      const url=(s.platform==='Weidian'&&/^\d+$/.test(String(s.shop||'')))?`https://www.cssbuy.com/shop-micro-${s.shop}.html?promotionCode=${code}`:(/^https?:\/\//i.test(s.storeUrl||'')?s.storeUrl:`./sellers/${encodeURIComponent(s.id)}`);
+      return{title:s.name,sub:[s.tag,s.platform].filter(Boolean).join(' · '),url,code:s.logo?'':(s.code||s.name.slice(0,2).toUpperCase()),img:/^https?:\/\//i.test(s.logo||'')?`url("${String(s.logo).replace(/["'()\\\s]/g,c=>encodeURIComponent(c))}")`:'none',shareIcon:shareIcon('s'+s.id),
         click:()=>this.track('bio_click',{seller:s.id}),share:e=>{e.preventDefault();e.stopPropagation();this.copy(url,'s'+s.id);}};});
     return{tagline:p.tagline??'Finds verificados da China · CSSBuy',socials,signupLink,links,sellerLinks,hasSellers:sellerLinks.length>0,toastOn:st.toastOn,
       trackSignup:()=>{this.track('bio_click',{link:'cssbuy'});this.track('signup',{from:'bio'});}};

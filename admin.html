@@ -2,7 +2,8 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <script>(function(){var m=location.pathname.match(/^(.*?\/fsfinds-site\/)/);var b=m?m[1]:'/';window.FS_BASE=b;document.write('<base href="'+b+'">');})();</script>
 <script src="support.js"></script>
 </head>
@@ -136,7 +137,7 @@ select option{background:#151518;color:#F5F4F2}
         <span style="display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:700;font-size:16px"><iconify-icon icon="ph:link-simple-bold" style="color:#E5202F"></iconify-icon>Bio page · /bio</span>
         <button onClick="{{ goBio }}" style="display:flex;align-items:center;gap:6px;border:1px solid #2A2A30;background:#0B0B0D;color:#F5F4F2;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer" style-hover="border-color:#E5202F">See details<iconify-icon icon="ph:arrow-right"></iconify-icon></button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px">
         <sc-for list="{{ bioKpis }}" as="k" hint-placeholder-count="4">
           <div style="background:#0B0B0D;border:1px solid #232327;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#A1A0A6">{{ k.label }}</span><span style="font-family:'Sora',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.03em">{{ k.value }}</span><span style="font-size:11px;color:{{ k.deltaColor }}">{{ k.delta }}</span></div>
         </sc-for>
@@ -227,7 +228,7 @@ select option{background:#151518;color:#F5F4F2}
 </sc-if>
 
 <sc-if value="{{ isSellers }}" hint-placeholder-val="{{ false }}">
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;animation:rise .35s ease both">
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px;animation:rise .35s ease both">
     <sc-for list="{{ sellerCards }}" as="s" hint-placeholder-count="6">
       <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .25s" style-hover="border-color:#3A3A40;transform:translateY(-2px)">
         <div style="display:flex;gap:12px;align-items:center">
@@ -251,7 +252,7 @@ select option{background:#151518;color:#F5F4F2}
 
 <sc-if value="{{ isBio }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:12px;animation:rise .35s ease both">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px">
       <sc-for list="{{ bioKpis }}" as="k" hint-placeholder-count="4">
         <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;gap:4px"><span style="font-size:12px;color:#A1A0A6">{{ k.label }}</span><span style="font-family:'Sora',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.03em">{{ k.value }}</span><span style="font-size:11px;color:{{ k.deltaColor }}">{{ k.delta }}</span></div>
       </sc-for>
@@ -328,7 +329,7 @@ select option{background:#151518;color:#F5F4F2}
     <div style="background:#151518;border:1px solid #232327;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
       <span style="display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:700;font-size:16px"><iconify-icon icon="ph:download-simple" style="font-size:20px;color:#FF5A64"></iconify-icon>Import public QC</span>
       <span style="font-size:13px;color:#A1A0A6;line-height:1.55">Paste the item link and the QC page (Doppel or another QC site). Photos are copied to your GitHub and shown on the QC finder with the source credited. You can also paste image links directly.</span>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px">
         <select value="{{ qiProduct }}" onChange="{{ onQiProduct }}" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;font-size:13px;outline:none"><option value="">Choose a find from your catalog…</option><sc-for list="{{ qiProductOpts }}" as="o"><option value="{{ o.id }}">{{ o.label }}</option></sc-for></select>
         <input value="{{ qiItem }}" onChange="{{ onQiItem }}" placeholder="…or paste an item link (Weidian, Taobao, 1688, agent)" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;font-size:13px;outline:none" style-focus="border-color:#E5202F">
         <input value="{{ qiUrl }}" onChange="{{ onQiUrl }}" placeholder="QC page link, e.g. https://doppel.fit/…" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;font-size:13px;outline:none" style-focus="border-color:#E5202F">
@@ -349,7 +350,7 @@ select option{background:#151518;color:#F5F4F2}
       <div style="display:flex;gap:8px"><button onClick="{{ approveAll }}" style="display:flex;align-items:center;gap:8px;border:1px solid #2A2A30;background:#151518;color:#F5F4F2;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer" style-hover="border-color:#3DDC84"><iconify-icon icon="ph:checks"></iconify-icon>Approve all</button><button onClick="{{ loadQc }}" style="display:flex;align-items:center;gap:8px;border:1px solid #2A2A30;background:#151518;color:#F5F4F2;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer" style-hover="border-color:#E5202F"><iconify-icon icon="ph:arrows-clockwise"></iconify-icon>Refresh</button></div>
     </div>
     <sc-if value="{{ qcNoPending }}" hint-placeholder-val="{{ true }}"><div style="background:#151518;border:1px solid #232327;border-radius:18px;border-style:dashed;padding:28px;text-align:center;font-size:14px;color:#A1A0A6">No community uploads waiting.</div></sc-if>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px">
       <sc-for list="{{ qcPendingRows }}" as="q" hint-placeholder-count="0">
         <div style="background:#151518;border:1px solid #232327;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px">
           <a href="{{ q.url }}" target="_blank" style="aspect-ratio:1;border-radius:12px;background-color:#1C1C20;background-image:{{ q.bg }};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;text-decoration:none">{{ q.label }}</a>
@@ -412,7 +413,7 @@ select option{background:#151518;color:#F5F4F2}
 <sc-if value="{{ isCats }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:14px;animation:rise .35s ease both">
     <div style="display:flex;gap:10px;align-items:center;background:#151518;border:1px solid #232327;border-radius:14px;padding:12px 14px;font-size:13px;color:#A1A0A6;line-height:1.5"><iconify-icon icon="ph:image" style="font-size:18px;color:#FF5A64;flex:none"></iconify-icon><span>Use product photos with a transparent or white background (PNG works best). Images are resized automatically. Categories without a photo show the red icon.</span></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px">
       <sc-for list="{{ catCards }}" as="c" hint-placeholder-count="6">
         <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px">
           <div style="aspect-ratio:1.25;border-radius:14px;background:{{ c.tileBg }};display:flex;align-items:center;justify-content:center;overflow:hidden">
@@ -512,6 +513,19 @@ select option{background:#151518;color:#F5F4F2}
 
         <sc-if value="{{ editingBulk }}" hint-placeholder-val="{{ false }}">
           <button onClick="{{ importYla }}" style="display:flex;align-items:center;gap:12px;text-align:left;border:1px solid rgba(229,32,47,.45);background:rgba(229,32,47,.08);color:#F5F4F2;padding:14px;border-radius:14px;cursor:pointer;transition:border-color .2s" style-hover="border-color:#E5202F"><iconify-icon icon="ph:cloud-arrow-down" style="font-size:26px;color:#FF5A64;flex:none"></iconify-icon><span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-weight:700;font-size:14px">{{ ylaLabel }}</span><span style="font-size:12px;color:#A1A0A6;line-height:1.5">Imports every product with name, price, photos and colors into the seller picked below. Run it again later to pull new drops. Buy links stay empty for your CSSBuy links.</span></span></button>
+          <div style="display:flex;flex-direction:column;gap:10px;background:#0B0B0D;border:1px solid #232327;border-radius:14px;padding:14px">
+            <span style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#F5F4F2"><iconify-icon icon="ph:storefront" style="font-size:20px;color:#FF5A64"></iconify-icon>Import from Weidian</span>
+            <span style="font-size:12px;color:#A1A0A6;line-height:1.5">Paste the seller's Weidian shop link. Each product becomes a find with its name, price in ¥ and up to 8 photos copied to your GitHub. The seller picked below gets this shop as their store link.</span>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px;align-items:end;padding-top:18px">
+              <input value="{{ wdUrl }}" onChange="{{ onWdUrl }}" placeholder="https://weidian.com/?userid=…" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;outline:none;font-size:13px" style-focus="border-color:#E5202F">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#A1A0A6;margin-top:-18px">Max products<input type="number" min="1" max="300" value="{{ wdMax }}" onChange="{{ onWdMax }}" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;outline:none;font-size:13px" style-focus="border-color:#E5202F"></label>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button onClick="{{ importWeidian }}" style="display:flex;align-items:center;gap:8px;border:none;background:#E5202F;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;opacity:{{ wdOpacity }}" style-hover="background:#FF3B47"><iconify-icon icon="ph:cloud-arrow-down"></iconify-icon>{{ wdLabel }}</button>
+              <sc-if value="{{ wdRunning }}" hint-placeholder-val="{{ false }}"><button onClick="{{ wdStop }}" style="border:1px solid #2A2A30;background:#151518;color:#A1A0A6;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer">Stop</button></sc-if>
+              <span style="font-size:12px;color:#6E6D73;line-height:1.5">Products already imported are skipped.</span>
+            </div>
+          </div>
           <div style="display:flex;flex-direction:column;gap:10px;background:#0B0B0D;border:1px solid #232327;border-radius:14px;padding:14px">
             <span style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#F5F4F2"><iconify-icon icon="ph:images-square" style="font-size:20px;color:#FF5A64"></iconify-icon>Import from Yupoo</span>
             <span style="font-size:12px;color:#A1A0A6;line-height:1.5">Paste a store, category or album link. Each album becomes a find with its title, price (if written in the title or description) and up to 8 photos, copied to your GitHub.</span>
@@ -725,7 +739,7 @@ class Component extends DCLogic {
   sbUrl(){return this.props.supabaseUrl||'https://zpylgnbppleajzngxgxb.supabase.co';}
   sbKey(){return this.props.supabaseAnonKey||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpweWxnbmJwcGxlYWp6bmd4Z3hiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMjk0MTQsImV4cCI6MjEwNzkwNTQxNH0.EI68QGfbglxM7Upa_YxRfk9k43024kthSX7q1TqfUwo';}
   isAdmin(u){if(!u)return false;const list=(this.props.adminEmails||'flavianobusiness@gmail.com').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);return list.includes((u.email||'').toLowerCase())||(u.app_metadata&&u.app_metadata.role==='admin');}
-  initAuth(n=0){if(!this.sbUrl()){this.setState({checking:false,authed:sessionStorage.getItem('fsf_admin')==='1'});return;}
+  initAuth(n=0){if(!this.sbUrl()){this.setState({checking:false,authed:!/fsfinds\.com$/i.test(location.hostname)&&sessionStorage.getItem('fsf_admin')==='1'});return;}
     const c=sbClient(this.sbUrl(),this.sbKey());if(!c){if(n<30)this.ta=setTimeout(()=>this.initAuth(n+1),300);else this.setState({checking:false});return;}
     c.auth.getSession().then(({data})=>{const u=data&&data.session&&data.session.user;const ok=this.isAdmin(u);this.setState({checking:false,authed:ok});if(ok){this.loadUsers();this.loadQc();this.fetchEvents();this.startLive();}});}
   async loadUsers(){const c=sbClient(this.sbUrl(),this.sbKey());if(!c)return;this.setState({usersLoading:true,usersErr:''});
@@ -735,7 +749,7 @@ class Component extends DCLogic {
     catch(e){this.setState({usersErr:'Could not load members: '+((e&&e.message)||'unknown error')+'. Run supabase-setup.sql and make sure your account has the admin role.',usersLoaded:true});}
     this.setState({usersLoading:false});}
   async login(){const st=this.state;if(st.busy)return;
-    if(!this.sbUrl()){if(st.pw===(this.props.adminPassword||'fsfinds')){sessionStorage.setItem('fsf_admin','1');this.setState({authed:true,pw:'',pwError:false});}else this.setState({pwError:true,loginErr:'Wrong password.'});return;}
+    if(!this.sbUrl()){if(/fsfinds\.com$/i.test(location.hostname))return this.setState({loginErr:'Supabase is not connected.'});if(st.pw===(this.props.adminPassword||'fsfinds')){sessionStorage.setItem('fsf_admin','1');this.setState({authed:true,pw:'',pwError:false});}else this.setState({pwError:true,loginErr:'Wrong password.'});return;}
     const c=sbClient(this.sbUrl(),this.sbKey());if(!c)return this.setState({pwError:true,loginErr:'Could not reach Supabase. Check the project URL and anon key.'});
     this.setState({busy:true,pwError:false});
     const {data,error}=await c.auth.signInWithPassword({email:st.email.trim(),password:st.pw});
@@ -757,6 +771,24 @@ class Component extends DCLogic {
       const guess=n=>{n=n.toLowerCase();return /shoe|sneaker|jordan|dunk|yeezy|boot|鞋/.test(n)?'shoes':/hood|zip|crew|sweat|卫衣/.test(n)?'hoodies':/pant|short|jean|jogger|cargo|裤/.test(n)?'pants':/jacket|coat|puffer|vest|外套/.test(n)?'outerwear':/bag|cap|hat|belt|wallet|sock|glass|watch|包|帽/.test(n)?'accessories':/tee|shirt|tank|top|polo|long|t恤/.test(n)?'tops':this.state.bulkCat||'tops';};
       this.setState({ypBusy:'',ypCats:categories.map(x=>({...x,on:false,cat:guess(x.name)}))});}
     catch(e){this.setState({ypBusy:'',formError:e.message});}}
+  async importWeidian(){const st=this.state;const url=(st.wdUrl||'').trim();
+    if(!/weidian\.com|^\d{6,}$/i.test(url))return this.setState({formError:'Paste the Weidian shop link (weidian.com/?userid=…).'});
+    const c=sbClient(this.sbUrl(),this.sbKey());if(!c)return this.setState({formError:'Supabase not connected'});
+    this.setState({wdBusy:'Reading Weidian…',formError:''});this.wdCancel=false;
+    try{const {shopId,items}=await fsInvoke(c,{action:'weidian-list',url,max:300});
+      if(st.bulkSeller){const db={...this.state.db};db.sellers=db.sellers.map(s=>s.id===st.bulkSeller?{...s,platform:'Weidian',shop:String(shopId),storeUrl:'https://weidian.com/?userid='+shopId}:s);this.saveDb(db);}
+      const have=new Set(this.state.db.products.flatMap(p=>[p.srcId,p.platform==='Weidian'&&p.itemId?'weidian:'+p.itemId:null]).filter(Boolean));
+      const todo=(items||[]).filter(it=>!have.has('weidian:'+it.id)).slice(0,+st.wdMax||40);
+      if(!todo.length)throw new Error('Nothing new to import from this shop.');
+      let added=0;const folder='media/weidian/'+((st.bulkSeller||'finds').replace(/[^a-z0-9-]/gi,'')||'finds');
+      for(let i=0;i<todo.length;i++){if(this.wdCancel)break;const it=todo[i];this.setState({wdBusy:`Importing ${i+1}/${todo.length}…`});
+        try{const r=await fsInvoke(c,{action:'weidian-item',id:it.id,title:it.title,price:it.price,image:it.image,folder,max:8});
+          const title=(r.title||it.title||'Weidian item').trim(),cny=+(r.price||it.price)||0;
+          const n=title.toLowerCase(),cat=/鞋|shoe|sneaker|vans|jordan|dunk|boot/.test(n)?'shoes':/卫衣|hood|zip/.test(n)?'hoodies':/裤|pant|short|jean/.test(n)?'pants':/外套|jacket|coat/.test(n)?'outerwear':/包|帽|bag|cap|hat|belt/.test(n)?'accessories':st.bulkCat;
+          const db={...this.state.db};db.products=[{id:'p'+Date.now().toString(36)+i,name:title.slice(0,90),cat,seller:st.bulkSeller||'',price:cny?+(cny/7.1).toFixed(2):0,priceCny:cny||undefined,kg:0,platform:'Weidian',itemId:String(it.id),image:(r.images&&r.images[0])||it.image||null,photos:(r.images||[]).slice(1),desc:'',qcPhotos:[],qc:0,featured:false,buyUrl:'',srcId:'weidian:'+it.id,createdAt:Date.now()},...db.products];
+          this.saveDb(db);added++;}catch(e){}}
+      this.wdCancel=false;this.setState({wdBusy:'',drawer:null});this.showToast(`${added} finds imported from Weidian`);}
+    catch(e){this.setState({wdBusy:'',formError:e.message});}}
   async importYupoo(targets){const st=this.state;targets=targets||[{url:(st.ypUrl||'').trim(),cat:null}];
     if(!targets.length||!targets.every(t=>/yupoo\.com/i.test(t.url)))return this.setState({formError:'Paste a Yupoo link (store, category or album).'});
     const c=sbClient(this.sbUrl(),this.sbKey());if(!c)return this.setState({formError:'Supabase not connected'});
@@ -949,7 +981,7 @@ class Component extends DCLogic {
           ypCatRows:yc.map((x,i)=>({name:x.name,cat:x.cat,check:x.on?'✓':'',box:x.on?'#E5202F':'transparent',border:x.on?'#E5202F':'#2A2A30',
             toggle:()=>this.setState(S=>({ypCats:S.ypCats.map((y,j)=>j===i?{...y,on:!y.on}:y)})),setCat:e=>{const v=e.target.value;this.setState(S=>({ypCats:S.ypCats.map((y,j)=>j===i?{...y,cat:v}:y)}));}})),
           ypCatsCta:st.ypBusy||(ycOn.length?`Import ${ycOn.length} categor${ycOn.length>1?'ies':'y'}`:'Select categories'),ypCatsOpacity:ycOn.length&&!st.ypBusy?'1':'.5',
-          ypImportCats:()=>{if(ycOn.length&&!st.ypBusy)this.importYupoo(ycOn.map(x=>({url:x.url,cat:x.cat})));},ypUrl:st.ypUrl||'',onYpUrl:e=>this.setState({ypUrl:e.target.value,formError:''}),ypMax:st.ypMax??40,onYpMax:e=>this.setState({ypMax:e.target.value}),
+          ypImportCats:()=>{if(ycOn.length&&!st.ypBusy)this.importYupoo(ycOn.map(x=>({url:x.url,cat:x.cat})));},wdUrl:st.wdUrl||'',onWdUrl:e=>this.setState({wdUrl:e.target.value}),wdMax:st.wdMax||40,onWdMax:e=>this.setState({wdMax:e.target.value}),importWeidian:()=>{if(!st.wdBusy)this.importWeidian();},wdLabel:st.wdBusy||'Import from Weidian',wdOpacity:st.wdBusy?'.6':'1',wdRunning:!!st.wdBusy,wdStop:()=>{this.wdCancel=true;},ypUrl:st.ypUrl||'',onYpUrl:e=>this.setState({ypUrl:e.target.value,formError:''}),ypMax:st.ypMax??40,onYpMax:e=>this.setState({ypMax:e.target.value}),
           ypLabel:st.ypBusy||'Import albums',ypOpacity:st.ypBusy?'.7':'1',ypRunning:!!st.ypBusy,ypStop:()=>{this.ypCancel=true;},
           importYla:()=>this.importYla(),ylaLabel:st.ylaBusy?'Importing…':'Import all products from ylasport.site',bulkText:st.bulkText||'',onBulkText:e=>this.setState({bulkText:e.target.value,formError:''}),bulkSeller:st.bulkSeller,onBulkSeller:e=>this.setState({bulkSeller:e.target.value}),bulkCat:st.bulkCat,onBulkCat:e=>this.setState({bulkCat:e.target.value}),
           bulkSummary:rows.length?`${ok} ready${dup?' · '+dup+' already added':''}${bad?' · '+bad+' invalid':''}`:'Nothing pasted yet',bulkBadgeBg:ok?'rgba(61,220,132,.12)':'#1C1C20',bulkBadgeFg:ok?'#3DDC84':'#A1A0A6',
