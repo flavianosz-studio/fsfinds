@@ -1,5 +1,6 @@
 // FSFINDS · EN → PT-BR translator. Translates rendered text, placeholders and titles in place.
 (function(){
+if(window.FSFI18N&&window.FSFI18N.__v)return;
 const D={
 'Spreadsheet':'Planilha','Search':'Buscar','Register':'Cadastrar','Register ↗':'Cadastrar','Find':'Buscar','Browse finds':'Ver finds',
 'Home':'Início','Shop':'Loja','Sellers':'Vendedores','Tools':'Ferramentas','Account':'Conta','Saved':'Salvos',
@@ -107,10 +108,11 @@ function restore(n){if(n.nodeType===3){if(n.__fsOut===n.data&&n.__fsIn!=null){n.
   if(n.nodeType!==1)return;for(const a of ['placeholder','title','aria-label']){if(n['__fso_'+a]&&n.getAttribute(a)===n['__fso_'+a])n.setAttribute(a,n['__fsi_'+a]);n['__fso_'+a]=null;}
   for(const c of n.childNodes)restore(c);}
 let obs=null,lang='pt';
-function set(l){lang=l==='pt'?'pt':'en';try{localStorage.setItem('fsf_lang_v2',lang);}catch(e){}document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+function set(l,nosave){lang=l==='pt'?'pt':'en';if(!nosave)try{localStorage.setItem('fsf_lang_v2',lang);}catch(e){}document.documentElement.lang=lang==='pt'?'pt-BR':'en';
   if(lang==='pt'){doNode(document.body);if(!obs){obs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(doNode);else doNode(m.target);}});
     obs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});}}
   else{if(obs){obs.disconnect();obs=null;}restore(document.body);}}
 function initial(){try{const s=localStorage.getItem('fsf_lang_v2');if(s)return s;}catch(e){}return 'pt';}
-window.FSFI18N={set,get:()=>lang,initial,t:s=>{const o=tr(s);return o==null?s:o;}};
+if(window.FSF_ADMIN_PT){Object.assign(D,window.FSF_ADMIN_PT.D);R.unshift(...window.FSF_ADMIN_PT.R);}
+window.FSFI18N={__v:1,extend:(d,rx)=>{Object.assign(D,d);if(rx)R.unshift(...rx);},set,get:()=>lang,initial,t:s=>{const o=tr(s);return o==null?s:o;}};
 })();

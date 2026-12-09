@@ -731,7 +731,7 @@ const sourceUrl=(p,id)=>p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`
 
 class Component extends DCLogic {
   state={page:'home',prev:'home',cat:'all',homeCat:'all',query:'',sort:'featured',sellerFilter:'all',sellerId:null,productId:null,tool:'track',...fsParse(),
-    favs:JSON.parse(localStorage.getItem('fsf_favs')||'[]'),favSellers:JSON.parse(localStorage.getItem('fsf_fav_sellers')||'[]'),user:null,auth:null,lang:(()=>{try{return localStorage.getItem('fsf_lang_v2')||'pt';}catch(e){return 'pt';}})(),aEmail:'',aPw:'',aBusy:false,aMsg:'',aErr:'',acctTab:'finds',recent:JSON.parse(localStorage.getItem('fsf_tracks')||'[]'),
+    favs:JSON.parse(localStorage.getItem('fsf_favs')||'[]'),favSellers:JSON.parse(localStorage.getItem('fsf_fav_sellers')||'[]'),user:null,auth:null,lang:(()=>{try{const u=localStorage.getItem('fsf_lang_user');if(u)return u;const g=fsGeo();return g&&g.cc==='US'?'en':'pt';}catch(e){return 'pt';}})(),aEmail:'',aPw:'',aBusy:false,aMsg:'',aErr:'',acctTab:'finds',recent:JSON.parse(localStorage.getItem('fsf_tracks')||'[]'),
     faqOpen:0,popup:false,w:window.innerWidth,scrolled:false,hoverSeller:null,hoverTool:null,toast:'',toastOn:false,count:0,thumb:0,stepsOn:false,
     searchOpen:false,searchQ:'',
     trackInput:'',trackNum:'',trackError:false,qcInput:'',qc:{},convInput:'',conv:[],convBad:'',copied:null,unit:'metric',
@@ -753,7 +753,7 @@ class Component extends DCLogic {
     this.startPresence(c);
     c.auth.getSession().then(({data})=>this.setUser(data&&data.session?data.session.user:null));this.authSub=c.auth.onAuthStateChange((_e,s)=>this.setUser(s?s.user:null));}
   setUser(u){const prev=this.state.user;this.setState({user:u});if(u&&(!prev||prev.id!==u.id)){this.pullFavs(u);const g=fsGeo()||{};SB&&SB.from('profiles').upsert({id:u.id,email:u.email,last_seen:new Date().toISOString(),country:g.country||null,cc:g.cc||null}).then(()=>{},()=>{});}}
-  setLang(l){this.setState({lang:l});if(window.FSFI18N)window.FSFI18N.set(l);fsTrack('lang',{lang:l});}
+  setLang(l){try{localStorage.setItem('fsf_lang_user',l);}catch(e){}this.setState({lang:l});if(window.FSFI18N)window.FSFI18N.set(l);fsTrack('lang',{lang:l});}
   async pullFavs(u){if(!SB)return;try{const {data}=await SB.from('favorites').select('items,sellers').eq('user_id',u.id).maybeSingle();
     const items=[...new Set([...((data&&data.items)||[]),...this.state.favs])],sellers=[...new Set([...((data&&data.sellers)||[]),...this.state.favSellers])];
     localStorage.setItem('fsf_favs',JSON.stringify(items));localStorage.setItem('fsf_fav_sellers',JSON.stringify(sellers));this.setState({favs:items,favSellers:sellers});this.pushFavs(items,sellers);}catch(e){}}
@@ -777,10 +777,11 @@ class Component extends DCLogic {
     if(this.state.page==='product'&&!PRODUCTS.some(p=>String(p.id)===String(this.state.productId)))this.setState({page:'shop'});
 
     this.popping=true;this._rk=null;this.routeTick();
-    const applyLang=(n=0)=>{if(window.FSFI18N){window.FSFI18N.set(this.state.lang);}else if(n<40)this.tl=setTimeout(()=>applyLang(n+1),150);};this.tl=setTimeout(()=>applyLang(),60);
+    const applyLang=(n=0)=>{if(window.FSFI18N){window.FSFI18N.set(this.state.lang,!localStorage.getItem('fsf_lang_user'));}else if(n<40)this.tl=setTimeout(()=>applyLang(n+1),150);};this.tl=setTimeout(()=>applyLang(),60);
     this.onResize=()=>this.setState({w:window.innerWidth});window.addEventListener('resize',this.onResize);
     const fallbackGeo=()=>{try{const lang=(navigator.languages&&navigator.languages.find(l=>l.includes('-')))||navigator.language||'';const cc=(lang.split('-')[1]||'').toUpperCase();if(cc){const name=new Intl.DisplayNames(['en'],{type:'region'}).of(cc);localStorage.setItem('fsf_geo',JSON.stringify({cc,country:name}));}}catch(e){}};
-    if(!fsGeo())fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d&&d.country_code)localStorage.setItem('fsf_geo',JSON.stringify({cc:d.country_code,country:d.country_name}));else fallbackGeo();}).catch(fallbackGeo).finally(()=>fsTrack('visit',{page:'home'}));
+    const geoLang=()=>{try{if(localStorage.getItem('fsf_lang_user'))return;const g=fsGeo();const l=g&&g.cc==='US'?'en':'pt';if(l!==this.state.lang){this.setState({lang:l});if(window.FSFI18N)window.FSFI18N.set(l,true);}}catch(e){}};
+    if(!fsGeo())fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d&&d.country_code)localStorage.setItem('fsf_geo',JSON.stringify({cc:d.country_code,country:d.country_name}));else fallbackGeo();}).catch(fallbackGeo).finally(()=>{geoLang();fsTrack('visit',{page:'home'});});
     else fsTrack('visit',{page:'home'});
     this.onScroll=()=>{const s=window.scrollY>12;if(s!==this.state.scrolled)this.setState({scrolled:s});};window.addEventListener('scroll',this.onScroll,{passive:true});
     this.onKey=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.openSearch();}else if(this.state.lb!=null&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=this.lbCount||1;this.setState(s=>({lb:(s.lb+(e.key==='ArrowRight'?1:-1)+n)%n}));}else if(e.key==='Escape'){if(this.state.lb!=null)this.setState({lb:null});else if(this.state.searchOpen)this.setState({searchOpen:false});else if(this.state.popup)this.closePopup();}else if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();this.openSearch();}};
