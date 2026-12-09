@@ -475,7 +475,7 @@ select option{background:#151518;color:#F5F4F2}
       <div style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px">
 
         <sc-if value="{{ editingFind }}" hint-placeholder-val="{{ false }}">
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#A1A0A6">Product link (Weidian, Taobao, 1688 or agent)<input value="{{ ef.link }}" onChange="{{ efSet.link }}" placeholder="https://weidian.com/item.html?itemID=..." style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;font-size:14px;outline:none" style-focus="border-color:#E5202F"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#A1A0A6">Product link (Weidian, Taobao, 1688, Goofish or agent)<input value="{{ ef.link }}" onChange="{{ efSet.link }}" placeholder="https://weidian.com/item.html?itemID=..." style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;font-size:14px;outline:none" style-focus="border-color:#E5202F"></label>
           <sc-if value="{{ efParsed }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:12px;font-weight:600;background:rgba(61,220,132,.12);color:#3DDC84;padding:5px 10px;border-radius:999px">Detected {{ ef.platform }} · {{ ef.itemId }}</span></sc-if>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#A1A0A6">Doppel QC link (optional)<input value="{{ ef.doppelUrl }}" onChange="{{ efSet.doppelUrl }}" placeholder="https://doppel.fit/item/…" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;font-size:14px;outline:none" style-focus="border-color:#E5202F"></label>
           <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#A1A0A6">CSSBuy affiliate link (optional)<input value="{{ ef.buyUrl }}" onChange="{{ efSet.buyUrl }}" placeholder="https://cssb.uy/…" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px 14px;font-size:14px;outline:none" style-focus="border-color:#E5202F"></label>
@@ -645,6 +645,7 @@ function fsFileB64(file,max){return new Promise((res,rej)=>{const isImg=/^image\
 async function fsInvoke(c,body){const {data,error}=await c.functions.invoke('github-media',{body});if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m;}catch(e){}throw new Error(m);}if(data&&data.error)throw new Error(data.error);return data;}
 const isVideoUrl=u=>/\.(mp4|webm|mov)(\?|$)/i.test(u||'');
 function parseStore(u){u=(u||'').trim();let m;
+  if((m=u.match(/(?:goofish\.com|xianyu|idlefish|2\.taobao\.com).*?[?&](?:id|itemId)=(\d+)/i))||(m=u.match(/item-xianyu-(\d+)/i))||(m=u.match(/[?&]id=(\d+).*?(?:shop_type|platform|source)=(?:xianyu|goofish)/i)))return{platform:'Goofish',id:m[1]};
   if((m=u.match(/weidian\.com\/.*?[?&]userid=(\d+)/i))||(m=u.match(/shop(\d+)\.v\.weidian\.com/i))||(m=u.match(/weidian\.com\/s\/(\d+)/i)))return{platform:'Weidian',shop:m[1]};
   if((m=u.match(/shop(\d+)\.(?:world\.)?taobao\.com/i))||(m=u.match(/taobao\.com\/.*?[?&](?:shop_?id|user_number_id)=(\d+)/i)))return{platform:'Taobao',shop:m[1]};
   if((m=u.match(/\/\/([a-z0-9-]+)\.1688\.com/i))&&!/^(detail|www|s|m)$/i.test(m[1]))return{platform:'1688',shop:m[1]};
@@ -665,7 +666,7 @@ function fsPrice(title,desc){
   if(nums.length===1)return{value:nums[0],cur:'cny',token:String(nums[0])};
   return null;}
 function fsCleanTitle(t,token){let s=(t||'');if(token)s=s.replace(token,' ');return s.replace(/[【\[(（]\s*[】\])）]/g,' ').replace(/^[\s\-–—|:#]+|[\s\-–—|:#]+$/g,'').replace(/\s+/g,' ').trim();}
-const PLAT_NAME={weidian:'Weidian',taobao:'Taobao','1688':'1688'};
+const PLAT_NAME={weidian:'Weidian',taobao:'Taobao','1688':'1688',goofish:'Goofish'};
 const STARTER_SELLERS=[
 {id:'northline',name:'Northline Studio',badge:'Top rated',tag:'Heavyweight basics & fleece',platform:'Weidian',rating:'4.9',ship:'1–2 days',since:'2023',code:'NS',shop:'1652189023',bio:'Cotton tees and fleece in 400–500 gsm. Consistent sizing and quick restocks on core colours.'},
 {id:'kiln',name:'Kiln Footwear',badge:'Shoes',tag:'Runners, court & skate shoes',platform:'Weidian',rating:'4.8',ship:'2–4 days',since:'2022',code:'KF',shop:'1713002291',bio:'Footwear specialist. Sends extra measurement photos on request and ships with double boxes.'},
@@ -684,7 +685,7 @@ function parseLink(u){u=(u||'').trim();if(!u)return null;let m;const inner=u.mat
   if((m=u.match(/1688\.com\/offer\/(\d+)/i))||(m=u.match(/item-1688-(\d+)/i)))return{platform:'1688',id:m[1]};
   if((m=u.match(/(?:taobao|tmall)\.com.*?[?&]id=(\d+)/i))||(m=u.match(/item-(\d{9,})\.html/i)))return{platform:'Taobao',id:m[1]};
   if((m=u.match(/[?&](?:id|itemID)=(\d{8,})/i)))return{platform:'Weidian',id:m[1]};return null;}
-const srcUrl=(p,id)=>p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`:p==='1688'?`https://detail.1688.com/offer/${id}.html`:`https://weidian.com/item.html?itemID=${id}`;
+const srcUrl=(p,id)=>p==='Goofish'?`https://www.goofish.com/item?id=${id}`:p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`:p==='1688'?`https://detail.1688.com/offer/${id}.html`:`https://weidian.com/item.html?itemID=${id}`;
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 function pickW(r,list){const tot=list.reduce((a,x)=>a+x[x.length-1],0);let v=r()*tot;for(const x of list){v-=x[x.length-1];if(v<=0)return x;}return list[0];}
 function sampleEvents(products){const r=rng(42),out=[],now=Date.now();for(let d=89;d>=0;d--){const base=40+Math.round((89-d)*1.2)+Math.round(r()*25);for(let i=0;i<base;i++){const c=pickW(r,COUNTRIES),t=now-d*864e5-Math.round(r()*864e5),vid='s'+Math.floor(r()*base*6+d*7),dev=pickW(r,DEVS)[0],ref=pickW(r,REFS)[0];

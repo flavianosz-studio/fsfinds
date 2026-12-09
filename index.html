@@ -730,13 +730,14 @@ function parseLink(u){
   u=(u||'').trim();if(!u)return null;let m;
   const inner=u.match(/[?&](?:url|link|productLink)=([^&]+)/i);
   if(inner){try{const d=decodeURIComponent(inner[1]);const r=parseLink(d.includes('%')?decodeURIComponent(d):d);if(r)return r;}catch(e){}}
+  if((m=u.match(/(?:goofish\.com|xianyu|idlefish|2\.taobao\.com).*?[?&](?:id|itemId)=(\d+)/i))||(m=u.match(/item-xianyu-(\d+)/i))||(m=u.match(/[?&]id=(\d+).*?(?:shop_type|platform|source)=(?:xianyu|goofish)/i)))return{platform:'Goofish',id:m[1]};
   if((m=u.match(/weidian\.com.*?(?:itemID|itemId|item_id)=(\d+)/i))||(m=u.match(/item-micro-(\d+)/i))||(m=u.match(/[?&]id=(\d+).*?(?:shop_type|platform|source)=weidian/i))||(m=u.match(/(?:shop_type|platform|source)=weidian.*?[?&]id=(\d+)/i)))return{platform:'Weidian',id:m[1]};
   if((m=u.match(/1688\.com\/offer\/(\d+)/i))||(m=u.match(/item-1688-(\d+)/i))||(m=u.match(/[?&]id=(\d+).*?(?:shop_type|platform|source)=(?:1688|ali_1688)/i)))return{platform:'1688',id:m[1]};
   if((m=u.match(/(?:taobao|tmall)\.com.*?[?&]id=(\d+)/i))||(m=u.match(/item-(\d{9,})\.html/i))||(m=u.match(/[?&]id=(\d+).*?(?:shop_type|platform|source)=taobao/i)))return{platform:'Taobao',id:m[1]};
   if((m=u.match(/[?&](?:id|itemID)=(\d{8,})/i)))return{platform:'Weidian',id:m[1]};
   return null;
 }
-const sourceUrl=(p,id)=>p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`:p==='1688'?`https://detail.1688.com/offer/${id}.html`:`https://weidian.com/item.html?itemID=${id}`;
+const sourceUrl=(p,id)=>p==='Goofish'?`https://www.goofish.com/item?id=${id}`:p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`:p==='1688'?`https://detail.1688.com/offer/${id}.html`:`https://weidian.com/item.html?itemID=${id}`;
 
 class Component extends DCLogic {
   state={page:'home',prev:'home',cat:'all',homeCat:'all',query:'',sort:'featured',sellerFilter:'all',sellerId:null,productId:null,tool:'track',...fsParse(),
@@ -803,7 +804,7 @@ class Component extends DCLogic {
   openSearch(){this.setState({searchOpen:true});setTimeout(()=>this.searchEl&&this.searchEl.focus(),40);}
   agentName(){return SETTINGS.agentName||this.props.agentName||'CSSBuy';}
   code(){return SETTINGS.promoCode||this.props.promoCode||'FSFINDS';}
-  buyLink(platform,id){const path=platform==='Taobao'?`item-${id}.html`:platform==='1688'?`item-1688-${id}.html`:`item-micro-${id}.html`;return `https://www.cssbuy.com/${path}?promotionCode=${encodeURIComponent(this.code())}`;}
+  buyLink(platform,id){if(platform==='Goofish')return SETTINGS.signupLink&&!/24Fo/.test(SETTINGS.signupLink)?SETTINGS.signupLink:'https://cssbuy.com/fsfinds';const path=platform==='Taobao'?`item-${id}.html`:platform==='1688'?`item-1688-${id}.html`:`item-micro-${id}.html`;return `https://www.cssbuy.com/${path}?promotionCode=${encodeURIComponent(this.code())}`;}
   go(page,extra={}){fsTrack('view',{page,id:extra.productId||extra.sellerId||null});this.setState(s=>({prev:s.page,page,thumb:0,searchOpen:false,hoverSeller:null,hoverTool:null,...extra}));window.scrollTo({top:0,behavior:'smooth'});}
   showToast(msg){clearTimeout(this.tt);this.setState({toast:msg,toastOn:true});this.tt=setTimeout(()=>this.setState({toastOn:false}),1900);}
   toggleFav(id){const had=this.state.favs.includes(id);const favs=had?this.state.favs.filter(x=>x!==id):[...this.state.favs,id];localStorage.setItem('fsf_favs',JSON.stringify(favs));this.pushFavs(favs,this.state.favSellers);fsTrack(had?'unfav':'fav',{id});this.setState({favs});this.showToast(had?'Removed from saved':'Saved to your list');}
