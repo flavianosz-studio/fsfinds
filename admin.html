@@ -284,11 +284,24 @@ select option{background:#151518;color:#F5F4F2}
       <div style="display:flex;justify-content:space-between;font-size:11px;color:#6E6D73"><span>{{ chartStart }}</span><span>{{ chartEnd }}</span></div>
     </div>
     <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow-x:auto">
+      <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Origem do tráfego</span>
+      <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) 64px 64px 64px 56px;gap:10px;min-width:430px;font-size:11px;font-weight:700;color:#6E6D73;text-transform:uppercase;letter-spacing:.06em"><span>Origem</span><span style="text-align:right">Visitas</span><span style="text-align:right">Pessoas</span><span style="text-align:right">Cliques</span><span style="text-align:right">Taxa</span></div>
+      <sc-for list="{{ bioSources }}" as="o" hint-placeholder-count="0">
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:430px">
+          <div style="display:grid;grid-template-columns:minmax(150px,1.6fr) 64px 64px 64px 56px;gap:10px;align-items:center;font-size:13px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><iconify-icon icon="{{ o.icon }}" style="font-size:18px;color:{{ o.color }};flex:none"></iconify-icon><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">{{ o.name }}</span></span><span style="text-align:right;font-weight:700">{{ o.v }}</span><span style="text-align:right;color:#A1A0A6">{{ o.u }}</span><span style="text-align:right;font-weight:700;color:#FF5A64">{{ o.c }}</span><span style="text-align:right;color:#A1A0A6">{{ o.ctr }}</span></div>
+          <div style="height:6px;border-radius:3px;background:#1C1C20;overflow:hidden"><div style="height:100%;width:{{ o.w }};background:#E5202F;border-radius:3px"></div></div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noBioSources }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6E6D73">Sem visitas neste período.</span></sc-if>
+      <span style="font-size:12px;color:#6E6D73;line-height:1.5">Para máxima precisão, use na bio de cada rede: fsfinds.com/bio?src=instagram · ?src=tiktok · ?src=youtube</span>
+    </div>
+    <div style="background:#151518;border:1px solid #232327;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow-x:auto">
       <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px">Clicks per link</span>
       <div style="display:grid;grid-template-columns:minmax(160px,1.6fr) 70px 70px 70px;gap:10px;font-size:11px;font-weight:700;color:#6E6D73;text-transform:uppercase;letter-spacing:.06em;min-width:420px"><span>Link</span><span style="text-align:right">Clicks</span><span style="text-align:right">People</span><span style="text-align:right">CTR</span></div>
       <sc-for list="{{ bioLinks }}" as="l" hint-placeholder-count="0">
         <div style="display:flex;flex-direction:column;gap:6px;min-width:420px">
           <div style="display:grid;grid-template-columns:minmax(160px,1.6fr) 70px 70px 70px;gap:10px;align-items:center;font-size:13px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><iconify-icon icon="{{ l.icon }}" style="font-size:16px;color:#FF5A64;flex:none"></iconify-icon><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.name }}</span></span><span style="text-align:right;font-weight:700">{{ l.n }}</span><span style="text-align:right;color:#A1A0A6">{{ l.u }}</span><span style="text-align:right;color:#A1A0A6">{{ l.ctr }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ l.srcs }}" as="x" hint-placeholder-count="0"><span style="display:flex;align-items:center;gap:5px;background:#0B0B0D;border:1px solid #232327;border-radius:999px;padding:3px 9px 3px 7px;font-size:11px;color:#A1A0A6"><iconify-icon icon="{{ x.icon }}" style="font-size:13px;color:{{ x.color }}"></iconify-icon>{{ x.name }} <b style="color:#F5F4F2">{{ x.n }}</b></span></sc-for></div>
           <div style="height:6px;border-radius:3px;background:#1C1C20;overflow:hidden"><div style="height:100%;width:{{ l.w }};background:#E5202F;border-radius:3px"></div></div>
         </div>
       </sc-for>
@@ -886,6 +899,9 @@ class Component extends DCLogic {
     const cl=Object.values(cm).sort((a,b)=>b.n-a.n).slice(0,8),cmax=cl[0]?cl[0].n:1,vt=visits.length||1;
     const countries=cl.map(c=>({...c,n:fmt(c.n),pct:Math.round(c.n/vt*100)+'%',w:(c.n/cmax*100)+'%'}));
     const bv=cur.filter(e=>e.type==='bio_view'),bcl=cur.filter(e=>e.type==='bio_click'),bvp=prev.filter(e=>e.type==='bio_view');
+    const SRCN={instagram:['Instagram','mdi:instagram','#E1306C'],tiktok:['TikTok','ic:baseline-tiktok','#F5F4F2'],youtube:['YouTube','mdi:youtube','#FF0000'],discord:['Discord','ic:baseline-discord','#5865F2'],whatsapp:['WhatsApp','mdi:whatsapp','#25D366'],facebook:['Facebook','mdi:facebook','#1877F2'],x:['X / Twitter','ri:twitter-x-fill','#F5F4F2'],reddit:['Reddit','mdi:reddit','#FF4500'],google:['Google','mdi:google','#4285F4'],linktree:['Linktree','simple-icons:linktree','#43E55E'],direct:['Direto / sem origem','ph:arrow-square-in','#8A8A92']};
+    const srcKey=r=>{r=(r||'direct').toLowerCase().replace(/^www\./,'');for(const [re,n] of [[/instagram/,'instagram'],[/tiktok/,'tiktok'],[/youtube|youtu\.be/,'youtube'],[/discord/,'discord'],[/whatsapp|wa\.me/,'whatsapp'],[/facebook|fb\.com/,'facebook'],[/^t\.co$|twitter|^x\.com$|^x$/,'x'],[/reddit/,'reddit'],[/google/,'google'],[/linktr/,'linktree']])if(re.test(r))return n;return r||'direct';};
+    const srcInfo=k=>SRCN[k]||[k,'ph:globe','#A1A0A6'];
     const BL={cssbuy:'CSSBuy sign-up',discord:'Discord',site:'Shop / finds',qc:'QC finder',tutorial:'Tutorial',track:'Tracker',instagram:'Instagram icon',tiktok:'TikTok icon',youtube:'YouTube icon',whatsapp:'WhatsApp icon'};
     const BLI={cssbuy:'ph:user-plus',discord:'ic:baseline-discord',site:'ph:storefront',qc:'ph:camera',tutorial:'ph:play-circle',track:'ph:package',instagram:'mdi:instagram',tiktok:'ic:baseline-tiktok',youtube:'mdi:youtube',whatsapp:'mdi:whatsapp'};
     const bdd=delta(bv.length,bvp.length);
@@ -894,7 +910,7 @@ class Component extends DCLogic {
     const bl=Object.entries(lm).sort((x,y)=>y[1]-x[1]).slice(0,8),blmax=bl[0]?bl[0][1]:1;
     const bioName=e=>{if(e.link)return BL[e.link]||e.link;const s=(st.db.sellers||[]).find(x=>String(x.id)===String(e.seller));return s?s.name:'Seller';};
     const bvu=uniq(bv)||1;
-    const bioLinks=bl.map(([k,n])=>{const id=k.slice(2);const s=k[0]==='s'&&(st.db.sellers||[]).find(x=>String(x.id)===id);const ev=bcl.filter(e=>(k[0]==='l'?e.link===id:String(e.seller)===id));return{name:k[0]==='l'?(BL[id]||id):(s?s.name:'Seller'),icon:k[0]==='l'?(BLI[id]||'ph:link'):'ph:storefront',n:fmt(n),u:fmt(uniq(ev)),ctr:Math.round(uniq(ev)/bvu*100)+'%',w:(n/blmax*100)+'%'};});
+    const bioLinks=bl.map(([k,n])=>{const id=k.slice(2);const s=k[0]==='s'&&(st.db.sellers||[]).find(x=>String(x.id)===id);const ev=bcl.filter(e=>(k[0]==='l'?e.link===id:String(e.seller)===id));const sm={};ev.forEach(e=>{const sk=srcKey(e.ref);sm[sk]=(sm[sk]||0)+1;});const srcs=Object.entries(sm).sort((x,y)=>y[1]-x[1]).map(([sk,v])=>{const [nm,ic,col]=srcInfo(sk);return{name:nm,icon:ic,color:col,n:fmt(v)};});return{srcs,name:k[0]==='l'?(BL[id]||id):(s?s.name:'Seller'),icon:k[0]==='l'?(BLI[id]||'ph:link'):'ph:storefront',n:fmt(n),u:fmt(uniq(ev)),ctr:Math.round(uniq(ev)/bvu*100)+'%',w:(n/blmax*100)+'%'};});
     const bbins=Array.from({length:nb},(_,i)=>({v:0,c:0,start:from+i*bucket}));bv.forEach(e=>{bbins[Math.min(nb-1,Math.floor((e.t-from)/bucket))].v++;});bcl.forEach(e=>{bbins[Math.min(nb-1,Math.floor((e.t-from)/bucket))].c++;});
     const bmx=Math.max(1,...bbins.map(x=>Math.max(x.v,x.c)));
     const bioChart=bbins.map(x=>({hv:(x.v/bmx*100).toFixed(1)+'%',hc:(x.c/bmx*100).toFixed(1)+'%',tip:fd(x.start)+' · '+x.v+' views · '+x.c+' clicks'}));
@@ -904,7 +920,10 @@ class Component extends DCLogic {
     const bdm={mobile:0,tablet:0,desktop:0};bv.forEach(e=>{if(bdm[e.dev]!=null)bdm[e.dev]++;});
     const bioDevices=[['mobile','Mobile','ph:device-mobile'],['tablet','Tablet','ph:device-tablet'],['desktop','Desktop','ph:desktop']].map(([k,l,ic])=>({label:l,icon:ic,n:fmt(bdm[k]),pct:Math.round(bdm[k]/bvt*100)+'%',w:Math.round(bdm[k]/bvt*100)+'%'}));
     const fl=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(ch=>127397+ch.charCodeAt(0))):'🌐';
-    const bioRecent=cur.filter(e=>e.type==='bio_view'||e.type==='bio_click').slice(-40).reverse().map(e=>({flag:fl(e.cc),what:e.type==='bio_view'?'Opened the bio':'Clicked '+bioName(e),icon:e.type==='bio_view'?'ph:eye':'ph:cursor-click',color:e.type==='bio_view'?'#A1A0A6':'#FF5A64',meta:[e.country||'Unknown',e.dev,e.ref||'direct'].filter(Boolean).join(' · '),when:ago(e.t)+' ago'}));
+    const bioRecent=cur.filter(e=>e.type==='bio_view'||e.type==='bio_click').slice(-40).reverse().map(e=>({flag:fl(e.cc),what:e.type==='bio_view'?'Opened the bio':'Clicked '+bioName(e),icon:e.type==='bio_view'?'ph:eye':'ph:cursor-click',color:e.type==='bio_view'?'#A1A0A6':'#FF5A64',meta:[e.country||'Unknown',e.dev,'via '+srcInfo(srcKey(e.ref))[0]].filter(Boolean).join(' · '),when:ago(e.t)+' ago'}));
+    const bsm={};bv.forEach(e=>{const k=srcKey(e.ref);bsm[k]=bsm[k]||{v:0,c:0,u:new Set()};bsm[k].v++;bsm[k].u.add(e.vid);});bcl.forEach(e=>{const k=srcKey(e.ref);bsm[k]=bsm[k]||{v:0,c:0,u:new Set()};bsm[k].c++;});
+    const bsl=Object.entries(bsm).sort((x,y)=>(y[1].v+y[1].c)-(x[1].v+x[1].c)),bsmax=Math.max(1,...bsl.map(x=>x[1].v));
+    const bioSources=bsl.map(([k,o])=>{const [nm,ic,col]=srcInfo(k);return{name:nm,icon:ic,color:col,v:fmt(o.v),u:fmt(o.u.size),c:fmt(o.c),ctr:o.v?Math.round(o.c/o.v*100)+'%':'—',w:(o.v/bsmax*100)+'%'};});
     const brm={};bv.forEach(e=>{const r=e.ref||'direct';brm[r]=(brm[r]||0)+1;});const bioRefs=Object.entries(brm).sort((x,y)=>y[1]-x[1]).slice(0,8).map(([name,n])=>({name,n:fmt(n),pct:Math.round(n/(bv.length||1)*100)+'%'}));
     const byP={};cur.forEach(e=>{if(!e.id)return;byP[e.id]=byP[e.id]||{v:0,c:0};if(e.type==='view')byP[e.id].v++;if(e.type==='buy')byP[e.id].c++;});
     const sName=id=>(db.sellers.find(s=>s.id===id)||{}).name||'No seller';
@@ -1007,7 +1026,7 @@ class Component extends DCLogic {
       showAddFind:sec==='finds',showAddSeller:sec==='sellers',newFind:()=>this.openFind(null),openBulk:()=>this.setState({drawer:'bulk',formError:'',bulkSeller:st.fSeller!=='all'?st.fSeller:(st.bulkSeller||''),bulkCat:st.fCat!=='all'?st.fCat:(st.bulkCat||'tops')}),newSeller:()=>this.openSeller(null),
       ranges,sampleOn,toggleSample:()=>this.setState({sample:!sampleOn}),sampleTrack:sampleOn?'#E5202F':'#3A3A40',sampleKnob:sampleOn?'14px':'2px',
       sampleNote:`Showing sample data mixed with ${real.length} real events from this browser. Turn it off to see only real activity.`,
-      bioKpis,bioLinks,bioRefs,bioChart,bioCountries,bioDevices,bioRecent,noBioCountries:bioCountries.length===0,noBioRecent:bioRecent.length===0,noBioLinks:bioLinks.length===0,noBioRefs:bioRefs.length===0,kpis,kpiCols:`repeat(${w>=1200?5:w>=700?3:2},minmax(0,1fr))`,mainCols:w>=1100?'minmax(0,1.6fr) minmax(0,1fr)':'minmax(0,1fr)',
+      bioKpis,bioLinks,bioRefs,bioSources,noBioSources:bioSources.length===0,bioChart,bioCountries,bioDevices,bioRecent,noBioCountries:bioCountries.length===0,noBioRecent:bioRecent.length===0,noBioLinks:bioLinks.length===0,noBioRefs:bioRefs.length===0,kpis,kpiCols:`repeat(${w>=1200?5:w>=700?3:2},minmax(0,1fr))`,mainCols:w>=1100?'minmax(0,1.6fr) minmax(0,1fr)':'minmax(0,1fr)',
       chart,barGap:nb>40?'1px':'4px',chartStart:fd(from),chartEnd:'Today',countries,noCountries:countries.length===0,topFinds,devices,sources,sellerPerf,recent,noRecent:recent.length===0,
       fq:st.fq,onFq:e=>this.setState({fq:e.target.value}),fSeller:st.fSeller,onFSeller:e=>this.setState({fSeller:e.target.value}),fCat:st.fCat,onFCat:e=>this.setState({fCat:e.target.value}),
       sellerOpts:db.sellers.map(s=>({id:s.id,name:s.name})),catOpts:CATS.map(([id,label])=>({id,label})),bulk,bulkBorder:selN?'#E5202F':'#232327',findRows,noFinds:findRows.length===0,sellerCards,

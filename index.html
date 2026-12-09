@@ -688,8 +688,16 @@ function fsFileB64(file,max){return new Promise((res,rej)=>{const isImg=/^image\
 async function fsInvoke(c,body){const {data,error}=await c.functions.invoke('github-media',{body});if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m;}catch(e){}throw new Error(m);}if(data&&data.error)throw new Error(data.error);return data;}
 const isVideoUrl=u=>/\.(mp4|webm|mov)(\?|$)/i.test(u||'');
 function fsGeo(){try{return JSON.parse(localStorage.getItem('fsf_geo')||'null');}catch(e){return null;}}
+function fsSrc(){try{const ss=sessionStorage.getItem('fsf_src');if(ss)return ss;}catch(e){}
+  let s='';try{const q=new URLSearchParams(location.search);s=(q.get('src')||q.get('utm_source')||q.get('ref')||'').toLowerCase().replace(/[^a-z0-9_.-]/g,'').slice(0,30);}catch(e){}
+  const ua=navigator.userAgent||'';
+  if(!s){if(/Instagram/i.test(ua))s='instagram';else if(/musical_ly|TikTok|BytedanceWebview|trill/i.test(ua))s='tiktok';else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';}
+  if(!s){try{if(document.referrer){const h=new URL(document.referrer).hostname.replace(/^www\./,'');if(!/fsfinds\.com$/.test(h)&&h!==location.hostname)s=h;}}catch(e){}}
+  const M=[[/instagram|^ig$/,'instagram'],[/tiktok|^tt$/,'tiktok'],[/youtube|youtu\.be|^yt$/,'youtube'],[/discord/,'discord'],[/whatsapp|wa\.me|^wa$/,'whatsapp'],[/facebook|fb\.com|^fb$/,'facebook'],[/^t\.co$|twitter|^x\.com$|^x$/,'x'],[/reddit/,'reddit'],[/google/,'google'],[/linktr/,'linktree']];
+  for(const [re,n] of M)if(re.test(s)){s=n;break;}
+  s=s||'direct';try{sessionStorage.setItem('fsf_src',s);}catch(e){}return s;}
 function fsTrack(type,data){try{const ev=JSON.parse(localStorage.getItem('fsf_events')||'[]');const g=fsGeo()||{};let vid=localStorage.getItem('fsf_vid');if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem('fsf_vid',vid);}
-let ref='direct';try{if(document.referrer)ref=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(e){}
+const ref=fsSrc();
 ev.push({t:Date.now(),type,vid,cc:g.cc||'',country:g.country||'',dev:innerWidth<760?'mobile':innerWidth<1100?'tablet':'desktop',ref,...(data||{})});
 if(ev.length>8000)ev.splice(0,ev.length-8000);localStorage.setItem('fsf_events',JSON.stringify(ev));
 const {t,type:_t,vid:_v,cc,country,dev,ref:_r,...rest}=ev[ev.length-1];(window.__fsq=window.__fsq||[]).push({type,vid,cc:cc||null,country:country||null,dev,ref,data:rest});fsFlushSoon();}catch(e){}}
