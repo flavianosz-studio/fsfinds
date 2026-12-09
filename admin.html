@@ -209,9 +209,23 @@ select option{background:#151518;color:#F5F4F2}
       <select value="{{ fSeller }}" onChange="{{ onFSeller }}" style="background:#151518;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px;font-size:14px"><option value="all">All sellers</option><option value="none">No seller</option><sc-for list="{{ sellerOpts }}" as="o"><option value="{{ o.id }}">{{ o.name }}</option></sc-for></select>
       <select value="{{ fCat }}" onChange="{{ onFCat }}" style="background:#151518;border:1px solid #2A2A30;color:#F5F4F2;border-radius:12px;padding:12px;font-size:14px"><option value="all">All categories</option><sc-for list="{{ catOpts }}" as="o"><option value="{{ o.id }}">{{ o.label }}</option></sc-for></select>
     </div>
+    <div style="position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#151518;border:1px solid {{ bulkBorder }};border-radius:16px;padding:8px 10px">
+      <button onClick="{{ bulk.toggleAll }}" style="display:flex;align-items:center;gap:8px;border:none;background:none;color:#F5F4F2;font-size:13px;font-weight:600;cursor:pointer;padding:6px"><iconify-icon icon="{{ bulk.allIcon }}" style="font-size:22px;color:{{ bulk.allColor }}"></iconify-icon>{{ bulk.allLabel }}</button>
+      <sc-if value="{{ bulk.has }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size:13px;font-weight:700;color:#FF5A64;padding:0 4px">{{ bulk.label }}</span>
+        <select onChange="{{ bulk.setSeller }}" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer"><option value="">Move to seller…</option><option value="none">No seller</option><sc-for list="{{ sellerOpts }}" as="o"><option value="{{ o.id }}">{{ o.name }}</option></sc-for></select>
+        <select onChange="{{ bulk.setCat }}" style="background:#0B0B0D;border:1px solid #2A2A30;color:#F5F4F2;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer"><option value="">Change category…</option><sc-for list="{{ catOpts }}" as="o"><option value="{{ o.id }}">{{ o.label }}</option></sc-for></select>
+        <button onClick="{{ bulk.fix }}" title="Reads price and category from the title" style="display:flex;align-items:center;gap:6px;border:1px solid #2A2A30;background:#0B0B0D;color:#F5F4F2;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s" style-hover="border-color:#E5202F"><iconify-icon icon="ph:magic-wand"></iconify-icon>Fix price & category</button>
+        <button onClick="{{ bulk.feature }}" style="display:flex;align-items:center;gap:6px;border:1px solid #2A2A30;background:#0B0B0D;color:#F5F4F2;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s" style-hover="border-color:#E5202F"><iconify-icon icon="ph:star"></iconify-icon>Feature</button>
+        <button onClick="{{ bulk.unfeature }}" style="display:flex;align-items:center;gap:6px;border:1px solid #2A2A30;background:#0B0B0D;color:#F5F4F2;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s" style-hover="border-color:#E5202F"><iconify-icon icon="ph:star-half"></iconify-icon>Unfeature</button>
+        <button onClick="{{ bulk.del }}" style="display:flex;align-items:center;gap:6px;border:1px solid #2A2A30;background:#0B0B0D;color:#F5F4F2;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s;color:#FF5A64" style-hover="background:rgba(229,32,47,.15)"><iconify-icon icon="ph:trash"></iconify-icon>Delete</button>
+        <button onClick="{{ bulk.clear }}" style="border:none;background:none;color:#A1A0A6;font-size:13px;cursor:pointer;margin-left:auto" style-hover="color:#F5F4F2">Cancel</button>
+      </sc-if>
+    </div>
     <div style="background:#151518;border:1px solid #232327;border-radius:20px;overflow:hidden">
       <sc-for list="{{ findRows }}" as="f" hint-placeholder-count="8">
-        <div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #1C1C20;flex-wrap:wrap;transition:background .15s" style-hover="background:#18181C">
+        <div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #1C1C20;flex-wrap:wrap;transition:background .15s;background:{{ f.rowBg }}" style-hover="background:#18181C">
+          <button onClick="{{ f.toggle }}" aria-label="Select" style="width:32px;height:32px;flex:none;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><iconify-icon icon="{{ f.checkIcon }}" style="font-size:22px;color:{{ f.checkColor }}"></iconify-icon></button>
           <div style="width:48px;height:48px;flex:none;border-radius:12px;background-color:#1C1C20;background-image:{{ f.thumb }};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#FF5A64"><iconify-icon icon="{{ f.icon }}" style="font-size:22px;opacity:{{ f.iconOpacity }}"></iconify-icon></div>
           <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:3px"><span style="font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center">{{ f.name }}<sc-if value="{{ f.featured }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;background:rgba(229,32,47,.14);color:#FF5A64;padding:2px 7px;border-radius:999px">Featured</span></sc-if></span><span style="font-size:12px;color:#A1A0A6">{{ f.meta }}</span></div>
           <div style="display:flex;gap:16px;font-size:12px;color:#A1A0A6;flex-wrap:wrap"><span><strong style="color:#F5F4F2;font-size:14px">{{ f.price }}</strong></span><span>{{ f.qc }} QC</span><span>{{ f.clicks }} all-time clicks</span></div>
@@ -906,11 +920,25 @@ class Component extends DCLogic {
     const recent=all.filter(e=>e.type!=='view'||e.id).sort((a,b)=>b.t-a.t).slice(0,10).map(e=>{const m=EV_META[e.type]||[e.type,'ph:dot','#1C1C20','#C9C8CC'];return{label:m[0],icon:m[1],bg:m[2],fg:m[3],detail:pName(e.id)||(e.seller?sName(e.seller):'')||e.q||e.page||e.ref||'',cc:e.cc||'—',ago:ago(e.t)};});
     // finds
     const q=st.fq.trim().toLowerCase(),clicksAll={};all.forEach(e=>{if(e.type==='buy'&&e.id)clicksAll[e.id]=(clicksAll[e.id]||0)+1;});
+    const sel=st.sel||{};
     const findRows=db.products.filter(p=>(st.fSeller==='all'||(st.fSeller==='none'?!p.seller:p.seller===st.fSeller))&&(st.fCat==='all'||p.cat===st.fCat)&&(!q||(p.name+' '+sName(p.seller)).toLowerCase().includes(q))).map(p=>({
+      id:p.id,checkIcon:sel[p.id]?'ph:check-square-fill':'ph:square',checkColor:sel[p.id]?'#E5202F':'#6E6D73',rowBg:sel[p.id]?'rgba(229,32,47,.07)':'transparent',toggle:()=>this.setState(S=>{const n={...(S.sel||{})};if(n[p.id])delete n[p.id];else n[p.id]=1;return{sel:n};}),
       name:p.name,featured:!!p.featured,meta:`${sName(p.seller)} · ${(CATS.find(c=>c[0]===p.cat)||['',''])[1]} · ${p.platform} ${p.itemId}`,price:'$'+(+p.price||0).toFixed(2),qc:(p.qcPhotos&&p.qcPhotos.length)||p.qc||0,clicks:fmt(clicksAll[p.id]||0),
       thumb:p.image?`url("${p.image}")`:'none',icon:CAT_ICONS[p.cat]||'ph:package',iconOpacity:p.image?'0':'1',
       edit:()=>this.openFind(p),dup:()=>{const copy={...p,id:'p'+Date.now().toString(36),name:p.name+' (copy)',createdAt:Date.now()};this.saveDb({...db,products:[copy,...db.products]},'Find duplicated');},
       del:()=>this.setState({confirm:{title:'Delete this find?',text:`"${p.name}" will be removed from the site.`,run:()=>this.saveDb({...db,products:db.products.filter(x=>x.id!==p.id)},'Find deleted')}})}));
+    const selIds=Object.keys(sel).filter(id=>db.products.some(p=>p.id===id)),selN=selIds.length,allOn=findRows.length>0&&findRows.every(r=>sel[r.id]);
+    const bulkApply=(fn,msg)=>{const ids=new Set(selIds);this.saveDb({...db,products:db.products.map(p=>ids.has(p.id)?fn(p):p)},msg);};
+    const fixOne=p=>{const raw=p.name||'';const pr=fsPrice(raw,p.desc||'');let o={...p};if(pr){const cny=pr.cur==='cny'?pr.value:Math.round(pr.value*7.1),usd=pr.cur==='usd'?pr.value:+(pr.value/7.1).toFixed(2);if(!(+p.price>0)){o.price=usd;o.priceCny=cny;}const t=fsCleanTitle(raw,raw.includes(pr.token)?pr.token:'');if(t)o.name=t;}o.cat=fsGuessCat(raw+' '+(p.desc||''),p.cat);return o;};
+    const bulk={n:selN,label:selN+' selected',has:selN>0,allIcon:allOn?'ph:check-square-fill':(selN?'ph:minus-square-fill':'ph:square'),allColor:selN?'#E5202F':'#6E6D73',allLabel:allOn?'Clear selection':'Select all ('+findRows.length+')',
+      toggleAll:()=>this.setState(S=>{if(allOn)return{sel:{}};const n={...(S.sel||{})};findRows.forEach(r=>n[r.id]=1);return{sel:n};}),
+      clear:()=>this.setState({sel:{}}),
+      setSeller:e=>{const v=e.target.value;e.target.value='';if(!v)return;bulkApply(p=>({...p,seller:v==='none'?'':v}),selN+' finds updated');},
+      setCat:e=>{const v=e.target.value;e.target.value='';if(!v)return;bulkApply(p=>({...p,cat:v}),selN+' finds updated');},
+      feature:()=>bulkApply(p=>({...p,featured:true}),selN+' finds updated'),
+      unfeature:()=>bulkApply(p=>({...p,featured:false}),selN+' finds updated'),
+      fix:()=>bulkApply(fixOne,selN+' finds updated'),
+      del:()=>this.setState({confirm:{title:'Delete '+selN+' finds?',text:'They will be removed from the site after you publish.',run:()=>{const ids=new Set(selIds);this.saveDb({...db,products:db.products.filter(p=>!ids.has(p.id))},selN+' finds deleted');this.setState({sel:{}});}}})};
     const sellerCards=db.sellers.map(s=>{const n=db.products.filter(p=>p.seller===s.id).length;return{...s,hasLogo:!!s.logo,logoBgImg:s.logo?`url("${s.logo}")`:'none',count:n,clicks:fmt(Object.entries(clicksAll).filter(([id])=>(db.products.find(p=>p.id===id)||{}).seller===s.id).reduce((a,[,v])=>a+v,0)),
       edit:()=>this.openSeller(s),addFind:()=>this.openFind(null,s.id),del:()=>this.setState({confirm:{title:'Delete this seller?',text:n?`${s.name} and its ${n} finds will be removed from the site.`:`${s.name} will be removed from the site.`,run:()=>this.saveDb({...db,sellers:db.sellers.filter(x=>x.id!==s.id),products:db.products.filter(p=>p.seller!==s.id)},'Seller deleted')}})};});
     // editor bindings
@@ -982,7 +1010,7 @@ class Component extends DCLogic {
       bioKpis,bioLinks,bioRefs,bioChart,bioCountries,bioDevices,bioRecent,noBioCountries:bioCountries.length===0,noBioRecent:bioRecent.length===0,noBioLinks:bioLinks.length===0,noBioRefs:bioRefs.length===0,kpis,kpiCols:`repeat(${w>=1200?5:w>=700?3:2},minmax(0,1fr))`,mainCols:w>=1100?'minmax(0,1.6fr) minmax(0,1fr)':'minmax(0,1fr)',
       chart,barGap:nb>40?'1px':'4px',chartStart:fd(from),chartEnd:'Today',countries,noCountries:countries.length===0,topFinds,devices,sources,sellerPerf,recent,noRecent:recent.length===0,
       fq:st.fq,onFq:e=>this.setState({fq:e.target.value}),fSeller:st.fSeller,onFSeller:e=>this.setState({fSeller:e.target.value}),fCat:st.fCat,onFCat:e=>this.setState({fCat:e.target.value}),
-      sellerOpts:db.sellers.map(s=>({id:s.id,name:s.name})),catOpts:CATS.map(([id,label])=>({id,label})),findRows,noFinds:findRows.length===0,sellerCards,
+      sellerOpts:db.sellers.map(s=>({id:s.id,name:s.name})),catOpts:CATS.map(([id,label])=>({id,label})),bulk,bulkBorder:selN?'#E5202F':'#232327',findRows,noFinds:findRows.length===0,sellerCards,
       drawerOpen:!!st.drawer,drawerTitle:st.drawer==='bulk'?'Bulk import finds':st.drawer==='find'?(ef.id?'Edit find':'New find'):(es.id?'Edit seller':'New seller'),editingFind:st.drawer==='find',editingBulk:st.drawer==='bulk',
       ...(()=>{if(st.drawer!=='bulk')return{bulkRows:[]};const rows=this.bulkParse(),ok=rows.filter(r=>r.pr&&!r.dup).length,bad=rows.filter(r=>!r.pr).length,dup=rows.filter(r=>r.dup).length;
         const sName=(db.sellers.find(s=>s.id===st.bulkSeller)||{}).name||'Item';
