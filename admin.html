@@ -655,6 +655,8 @@ function fsPrice(title,desc){
   const tests=[
     [/(?:¥|￥|rmb|cny|yuan)\s*[:：]?\s*(\d{1,5}(?:\.\d{1,2})?)/i,'cny'],
     [/(\d{1,5}(?:\.\d{1,2})?)\s*(?:¥|￥|元|rmb|cny|yuan)/i,'cny'],
+    [/[【\[(（]\s*(\d{2,5}(?:\.\d{1,2})?)\s*[YyＹ元¥￥]?\s*[】\])）]/,'cny'],
+    [/(\d{2,5}(?:\.\d{1,2})?)\s*[YyＹ](?![a-z])/,'cny'],
     [/(?:\$|usd)\s*[:：]?\s*(\d{1,4}(?:\.\d{1,2})?)/i,'usd'],
     [/(\d{1,4}(?:\.\d{1,2})?)\s*(?:\$|usd|dollars?)/i,'usd'],
     [/(?:price|preço|preco|价格|售价|批发价|p)\s*[:：=\-]?\s*(\d{2,5}(?:\.\d{1,2})?)(?!\d)/i,'cny'],
@@ -665,6 +667,14 @@ function fsPrice(title,desc){
   const nums=[...t.matchAll(/(?:^|[\s#|\-–—~:])(\d{2,4})(?=$|[\s|\-–—~])/g)].map(m=>+m[1]).filter(v=>v>=30&&v<=3000);
   if(nums.length===1)return{value:nums[0],cur:'cny',token:String(nums[0])};
   return null;}
+function fsGuessCat(t,def){const n=(t||'').toLowerCase();
+  if(/鞋|拖|靴|凉鞋|板鞋|勃肯|shoe|sneaker|trainer|runner|slide|sandal|clog|loafer|boot|mule|jordan|dunk|yeezy|air max|af1|new balance|\bnb\d|asics|salomon|vans|converse|birken|boston|naples|ugg/.test(n))return 'shoes';
+  if(/卫衣|连帽|拉链|毛衣|针织|hood|zip|crewneck|sweater|sweatshirt|knit|fleece/.test(n))return 'hoodies';
+  if(/裤|短裤|牛仔|pant|short|jean|jogger|cargo|trouser|denim/.test(n))return 'pants';
+  if(/外套|夹克|羽绒|棉服|风衣|马甲|jacket|coat|puffer|parka|windbreaker|vest|gilet|down/.test(n))return 'outerwear';
+  if(/包|帽|腰带|皮带|钱包|袜|眼镜|手表|项链|戒指|围巾|bag|backpack|cap|hat|beanie|belt|wallet|sock|glass|watch|necklace|ring|scarf|keychain/.test(n))return 'accessories';
+  if(/短袖|长袖|t恤|衬衫|polo|背心|上衣|tee|t-shirt|shirt|tank|top|jersey|longsleeve/.test(n))return 'tops';
+  return def||'tops';}
 function fsCleanTitle(t,token){let s=(t||'');if(token)s=s.replace(token,' ');return s.replace(/[【\[(（]\s*[】\])）]/g,' ').replace(/^[\s\-–—|:#]+|[\s\-–—|:#]+$/g,'').replace(/\s+/g,' ').trim();}
 const PLAT_NAME={weidian:'Weidian',taobao:'Taobao','1688':'1688',goofish:'Goofish'};
 const STARTER_SELLERS=[
@@ -769,7 +779,7 @@ class Component extends DCLogic {
     const c=sbClient(this.sbUrl(),this.sbKey());if(!c)return this.setState({formError:'Supabase not connected'});
     this.setState({ypBusy:'Loading categories…',formError:''});
     try{const {categories}=await fsInvoke(c,{action:'yupoo-cats',url});if(!categories||!categories.length)throw new Error('No categories found on that store.');
-      const guess=n=>{n=n.toLowerCase();return /shoe|sneaker|jordan|dunk|yeezy|boot|鞋/.test(n)?'shoes':/hood|zip|crew|sweat|卫衣/.test(n)?'hoodies':/pant|short|jean|jogger|cargo|裤/.test(n)?'pants':/jacket|coat|puffer|vest|外套/.test(n)?'outerwear':/bag|cap|hat|belt|wallet|sock|glass|watch|包|帽/.test(n)?'accessories':/tee|shirt|tank|top|polo|long|t恤/.test(n)?'tops':this.state.bulkCat||'tops';};
+      const guess=n=>fsGuessCat(n,this.state.bulkCat||'tops');
       this.setState({ypBusy:'',ypCats:categories.map(x=>({...x,on:false,cat:guess(x.name)}))});}
     catch(e){this.setState({ypBusy:'',formError:e.message});}}
   async importWeidian(){const st=this.state;const url=(st.wdUrl||'').trim();
@@ -785,7 +795,7 @@ class Component extends DCLogic {
       for(let i=0;i<todo.length;i++){if(this.wdCancel)break;const it=todo[i];this.setState({wdBusy:`Importing ${i+1}/${todo.length}…`});
         try{const r=await fsInvoke(c,{action:'weidian-item',id:it.id,title:it.title,price:it.price,image:it.image,folder,max:8});
           const title=(r.title||it.title||'Weidian item').trim(),cny=+(r.price||it.price)||0;
-          const n=title.toLowerCase(),cat=/鞋|shoe|sneaker|vans|jordan|dunk|boot/.test(n)?'shoes':/卫衣|hood|zip/.test(n)?'hoodies':/裤|pant|short|jean/.test(n)?'pants':/外套|jacket|coat/.test(n)?'outerwear':/包|帽|bag|cap|hat|belt/.test(n)?'accessories':st.bulkCat;
+          const cat=fsGuessCat(title,st.bulkCat);
           const db={...this.state.db};db.products=[{id:'p'+Date.now().toString(36)+i,name:title.slice(0,90),cat,seller:st.bulkSeller||'',price:cny?+(cny/7.1).toFixed(2):0,priceCny:cny||undefined,kg:0,platform:'Weidian',itemId:String(it.id),image:(r.images&&r.images[0])||it.image||null,photos:(r.images||[]).slice(1),desc:'',qcPhotos:[],qc:0,featured:false,buyUrl:'',srcId:'weidian:'+it.id,createdAt:Date.now()},...db.products];
           this.saveDb(db);added++;}catch(e){}}
       this.wdCancel=false;this.setState({wdBusy:'',drawer:null});this.showToast(`${added} finds imported from Weidian`);}
@@ -803,8 +813,8 @@ class Component extends DCLogic {
           const rawTitle=(r.title||al.title||sName).trim();const pr=fsPrice(rawTitle,r.desc||'');if(!pr)noPrice++;
           const cny=pr?(pr.cur==='cny'?pr.value:Math.round(pr.value*7.1)):0,usd=pr?(pr.cur==='usd'?pr.value:+(pr.value/7.1).toFixed(2)):0;
           const title=fsCleanTitle(rawTitle,pr&&rawTitle.includes(pr.token)?pr.token:'')||rawTitle;
-          const lk=parseLink(((r.desc||'').match(/https?:\/\/\S+/g)||[]).find(x=>parseLink(x))||'');
-          const n=title.toLowerCase(),cat=al.cat||(/shoe|sneaker|jordan|dunk|yeezy|boot/.test(n)?'shoes':/hood|zip|crew/.test(n)?'hoodies':/pant|short|jean|jogger|cargo/.test(n)?'pants':/jacket|coat|puffer|vest/.test(n)?'outerwear':/bag|cap|hat|belt|wallet|sock|glass/.test(n)?'accessories':st.bulkCat);
+          const lk=parseLink([...((r.desc||'').match(/https?:\/\/[^\s"'<>]+/g)||[]),...(r.links||[])].find(x=>parseLink(x))||'');
+          const cat=al.cat||fsGuessCat(rawTitle+' '+(r.desc||''),st.bulkCat);
           const desc=(r.desc||'').split('\n').map(s=>s.trim()).filter(s=>s&&!/https?:\/\//.test(s)&&!(pr&&s===pr.token)).join('\n').slice(0,400);
           const db={...this.state.db};db.products=[{id:'p'+Date.now().toString(36)+i,name:title.slice(0,90),cat,seller:st.bulkSeller||'',price:usd,priceCny:cny||undefined,kg:0,platform:lk?lk.platform:'',itemId:lk?lk.id:'',image:r.images[0]||null,photos:r.images.slice(1),desc,qcPhotos:[],qc:0,featured:false,buyUrl:'',srcId:'yupoo:'+al.id,createdAt:Date.now()},...db.products];
           this.saveDb(db);added++;}catch(e){}}
