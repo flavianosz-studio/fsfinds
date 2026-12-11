@@ -812,7 +812,8 @@ class Component extends DCLogic {
   openSearch(){this.setState({searchOpen:true});setTimeout(()=>this.searchEl&&this.searchEl.focus(),40);}
   agentName(){return SETTINGS.agentName||this.props.agentName||'CSSBuy';}
   code(){return SETTINGS.promoCode||this.props.promoCode||'FSFINDS';}
-  buyLink(platform,id){if(platform==='Goofish')return SETTINGS.signupLink&&!/24Fo|cssbuy\.com\/fsfinds/.test(SETTINGS.signupLink)?SETTINGS.signupLink:'https://cssb.uy/u/fsfinds';const path=platform==='Taobao'?`item-${id}.html`:platform==='1688'?`item-1688-${id}.html`:`item-micro-${id}.html`;return `https://www.cssbuy.com/${path}?promotionCode=${encodeURIComponent(this.code())}`;}
+  aff(){const c=(SETTINGS.affCode||'').trim();return /^[a-f0-9]{12,}$/i.test(c)?c:'1614db7799597e7c';}
+  buyLink(platform,id){if(platform==='Goofish')return SETTINGS.signupLink&&!/24Fo|cssbuy\.com\/fsfinds/.test(SETTINGS.signupLink)?SETTINGS.signupLink:'https://cssb.uy/u/fsfinds';const path=platform==='Taobao'?`item-${id}.html`:platform==='1688'?`item-1688-${id}.html`:`item-micro-${id}.html`;return `https://www.cssbuy.com/${path}?promotionCode=${this.aff()}`;}
   go(page,extra={}){fsTrack('view',{page,id:extra.productId||extra.sellerId||null});this.setState(s=>({prev:s.page,page,thumb:0,searchOpen:false,hoverSeller:null,hoverTool:null,...extra}));window.scrollTo({top:0,behavior:'smooth'});}
   showToast(msg){clearTimeout(this.tt);this.setState({toast:msg,toastOn:true});this.tt=setTimeout(()=>this.setState({toastOn:false}),1900);}
   toggleFav(id){const had=this.state.favs.includes(id);const favs=had?this.state.favs.filter(x=>x!==id):[...this.state.favs,id];localStorage.setItem('fsf_favs',JSON.stringify(favs));this.pushFavs(favs,this.state.favSellers);fsTrack(had?'unfav':'fav',{id});this.setState({favs});this.showToast(had?'Removed from saved':'Saved to your list');}
@@ -889,7 +890,7 @@ class Component extends DCLogic {
     const shopTitle=st.cat==='all'?'All finds':CATS.find(c=>c[0]===st.cat)[1];
     const sObj=fsSellerFind(st.sellerId)||SELLERS[0];
     const sItems=PRODUCTS.filter(p=>p.seller===sObj.id);
-    const seller={...sObj,storeLink:(sObj.platform==='Weidian'&&sObj.shop)?`https://www.cssbuy.com/shop-micro-${sObj.shop}.html?promotionCode=${code}`:(sObj.storeUrl||`https://www.cssbuy.com/?promotionCode=${code}`),
+    const seller={...sObj,storeLink:(sObj.platform==='Weidian'&&sObj.shop)?`https://www.cssbuy.com/shop-micro-${sObj.shop}.html?promotionCode=${this.aff()}`:(sObj.storeUrl||`https://www.cssbuy.com/?promotionCode=${this.aff()}`),
       trackStore:()=>fsTrack('store',{seller:sObj.id}),toggleSave:()=>this.toggleSellerFav(sObj.id),saveLabel:st.favSellers.includes(sObj.id)?'♥ Saved':'♡ Save seller',saveBg:st.favSellers.includes(sObj.id)?'#E5202F':'transparent',saveBorder:st.favSellers.includes(sObj.id)?'#E5202F':'#2A2A30',facts:[{k:'Rating',v:'★ '+sObj.rating},{k:'Finds',v:String(sItems.length)},{k:'Platform',v:sObj.platform},{k:'Ships in',v:sObj.ship},{k:'Partner since',v:sObj.since}]};
     const pObj=PRODUCTS.find(p=>p.id===st.productId)||PRODUCTS[0];
     const pc=this.card(pObj),pFav=st.favs.includes(pObj.id),pSeller=sellerOf(pObj.seller);
