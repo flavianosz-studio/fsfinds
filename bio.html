@@ -18,44 +18,84 @@
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{margin:0;background:#050506;color:#F5F4F2;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#070708;color:#F5F4F2;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
 *{box-sizing:border-box}::selection{background:#E5202F;color:#fff}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </helmet>
-<div style="min-height:100vh;position:relative;overflow:hidden;display:flex;justify-content:center;padding:36px 16px 56px">
-  <div style="position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:760px;height:520px;background:radial-gradient(closest-side,rgba(229,32,47,.28),transparent);pointer-events:none"></div>
-  <div style="position:relative;width:100%;max-width:600px;display:flex;flex-direction:column;align-items:center;gap:22px">
+<div style="min-height:100vh;position:relative;overflow:hidden;display:flex;justify-content:center;padding:clamp(20px,5vw,28px) clamp(12px,4vw,16px) 48px;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px">
+  <div style="position:absolute;top:-260px;right:-180px;width:620px;height:620px;background:radial-gradient(closest-side,rgba(229,32,47,.32),transparent);pointer-events:none"></div>
+  <div style="position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px">
 
-    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;animation:rise .5s ease both">
-      <div style="width:132px;height:132px;border-radius:28px;border:2px solid #2A2A30;background:#0B0B0D;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px -20px rgba(229,32,47,.7)">
-        <img src="assets/fs-logo.png" alt="FSFINDS" style="width:104px;height:104px;object-fit:contain">
+    <div style="display:flex;align-items:center;gap:16px;padding:6px 2px 10px;animation:rise .5s ease both">
+      <div style="position:relative;flex:none">
+        <div style="width:clamp(68px,20vw,84px);height:clamp(68px,20vw,84px);border-radius:22px;background:#0E0E10;border:1px solid #2A2A30;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 18px 40px -18px rgba(229,32,47,.9)">
+          <img src="assets/fs-logo.png" alt="FsFinds" style="width:78%;height:78%;object-fit:contain;transform:rotate(6deg)">
+        </div>
+        <span style="position:absolute;right:-4px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#2BD576;border:3px solid #070708"></span>
       </div>
-      <h1 style="margin:0;font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,8vw,46px);letter-spacing:.24em;line-height:1;padding-left:.24em;text-align:center">FsFinds</h1>
-      <span style="font-size:14px;color:#A1A0A6;text-align:center">{{ tagline }}</span>
-      <div style="display:flex;gap:10px">
-        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="2">
-          <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" onClick="{{ s.click }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #2A2A30;background:#0F0F12;display:flex;align-items:center;justify-content:center;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px)"><iconify-icon icon="{{ s.icon }}" style="font-size:20px"></iconify-icon></a>
-        </sc-for>
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+        <h1 style="margin:0;font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(28px,8vw,34px);letter-spacing:-.04em;line-height:1">FsFinds</h1>
+        <span style="font-size:14px;color:#A1A0A6;line-height:1.4">{{ tagline }}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
+            <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" onClick="{{ s.click }}" style="width:36px;height:36px;border-radius:11px;border:1px solid #232327;background:#0F0F12;display:flex;align-items:center;justify-content:center;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px)"><iconify-icon icon="{{ s.icon }}" style="font-size:18px"></iconify-icon></a>
+          </sc-for>
+        </div>
       </div>
     </div>
 
-    <a href="{{ signupLink }}" target="_blank" rel="noopener" onClick="{{ trackSignup }}" style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:22px;overflow:hidden;border:1px solid #2A2A30;background:#000;color:#F5F4F2;animation:rise .5s .08s ease both;transition:transform .2s,box-shadow .3s,border-color .2s" style-hover="transform:translateY(-3px);border-color:#E5202F;box-shadow:0 24px 60px -24px rgba(229,32,47,.9);color:#F5F4F2">
-      <div style="aspect-ratio:1;background:#FDFDFB;display:flex;align-items:center;justify-content:center"><img src="assets/cssbuy-logo.png" alt="CSSBuy" style="width:100%;height:100%;object-fit:cover"></div>
-      <div style="display:flex;align-items:center;justify-content:center;padding:clamp(14px,4vw,28px);text-align:center"><span style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(15px,4.2vw,21px);line-height:1.3;text-wrap:balance">{{ t.card }}</span></div>
+    <a href="{{ signupLink }}" target="_blank" rel="noopener" onClick="{{ trackSignup }}" style="position:relative;display:grid;grid-template-columns:38% minmax(0,1fr);border-radius:22px;overflow:hidden;background:#E5202F;color:#fff;animation:rise .5s .06s ease both;transition:transform .2s,box-shadow .3s" style-hover="transform:translateY(-3px);box-shadow:0 26px 60px -22px rgba(229,32,47,.95);color:#fff">
+      <div style="background:#FDFDFB;display:flex;align-items:center;justify-content:center;padding:clamp(8px,3vw,14px);border-right:2px dashed #E5202F"><img src="assets/cssbuy-logo.png" alt="CSSBuy" style="width:100%;max-width:150px;aspect-ratio:1;object-fit:contain"></div>
+      <span style="position:absolute;left:calc(38% - 11px);top:-11px;width:22px;height:22px;border-radius:50%;background:#070708"></span>
+      <span style="position:absolute;left:calc(38% - 11px);bottom:-11px;width:22px;height:22px;border-radius:50%;background:#070708"></span>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(14px,4vw,18px) clamp(12px,4vw,18px) clamp(14px,4vw,18px) clamp(14px,4.5vw,20px);min-width:0">
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFE1E3"><iconify-icon icon="ph:gift-fill" style="font-size:15px"></iconify-icon>{{ t.kicker }}</span>
+        <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(18px,5vw,23px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance">{{ t.card }}</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff">{{ t.cardCta }}<iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
     </a>
 
-    <div style="width:100%;display:flex;flex-direction:column;gap:10px;animation:rise .5s .16s ease both">
-      <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
-        <div style="position:relative;display:flex;align-items:center;gap:14px;padding:12px 10px 12px 12px;border-radius:18px;border:1px solid #1E1E23;background:#0F0F12;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px)">
-          <a href="{{ l.url }}" target="{{ l.target }}" rel="noopener" onClick="{{ l.click }}" style="position:absolute;inset:0;border-radius:18px" aria-label="{{ l.title }}"></a>
-          <div style="width:52px;height:52px;flex:none;border-radius:13px;background-color:{{ l.tileBg }};background-image:{{ l.img }};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-weight:800;font-size:15px">
-            <sc-if value="{{ l.showIcon }}" hint-placeholder-val="{{ true }}"><iconify-icon icon="{{ l.icon }}" style="font-size:24px"></iconify-icon></sc-if>{{ l.code }}
+    <a href="{{ tutorialUrl }}" target="_blank" rel="noopener" onClick="{{ trackTutorial }}" style="display:flex;align-items:center;gap:14px;padding:10px;border-radius:20px;border:1px solid #232327;background:#0F0F12;animation:rise .5s .1s ease both;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px);color:#F5F4F2">
+      <div style="position:relative;width:clamp(92px,30vw,132px);flex:none;aspect-ratio:16/9;border-radius:12px;background-color:#1C1C20;background-image:url('https://img.youtube.com/vi/rLOKDySnBNI/hqdefault.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center">
+        <span style="width:34px;height:34px;border-radius:50%;background:#E5202F;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5)"><iconify-icon icon="ph:play-fill" style="font-size:18px;color:#fff"></iconify-icon></span>
+      </div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+        <span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FF5A64;line-height:1.3"><iconify-icon icon="mdi:youtube" style="font-size:15px;flex:none"></iconify-icon>{{ t.classTag }}</span>
+        <span style="font-family:'Sora',sans-serif;font-size:clamp(14px,3.8vw,15px);font-weight:700;line-height:1.3;text-wrap:pretty">{{ t.classTitle }}</span>
+        <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ t.classSub }}</span>
+      </div>
+    </a>
+
+    <span style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#6E6D73;letter-spacing:.14em;text-transform:uppercase"><span style="width:7px;height:7px;border-radius:50%;background:#2BD576;animation:pulse 1.6s ease infinite"></span>{{ t.groups }}</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;animation:rise .5s .14s ease both">
+      <sc-for list="{{ community }}" as="c" hint-placeholder-count="2">
+        <div style="position:relative;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:20px;background:{{ c.bg }};border:1px solid {{ c.border }};transition:transform .2s" style-hover="transform:translateY(-2px)">
+          <a href="{{ c.url }}" target="_blank" rel="noopener" onClick="{{ c.click }}" aria-label="{{ c.title }}" style="position:absolute;inset:0;border-radius:20px"></a>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <span style="width:42px;height:42px;border-radius:13px;background:{{ c.color }};display:flex;align-items:center;justify-content:center"><iconify-icon icon="{{ c.icon }}" style="font-size:24px;color:#fff"></iconify-icon></span>
+            <iconify-icon icon="ph:arrow-up-right-bold" style="font-size:16px;color:#A1A0A6"></iconify-icon>
           </div>
-          <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
-            <span style="font-size:15px;font-weight:600;line-height:1.35;text-wrap:pretty">{{ l.title }}</span>
-            <sc-if value="{{ l.sub }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ l.sub }}</span></sc-if>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <span style="font-family:'Sora',sans-serif;font-size:15px;font-weight:700;line-height:1.25">{{ c.title }}</span>
+            <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ c.sub }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <span style="margin-top:10px;font-size:11px;font-weight:700;color:#6E6D73;letter-spacing:.14em;text-transform:uppercase">{{ t.tools }}</span>
+    <div style="display:flex;flex-direction:column;border-radius:20px;border:1px solid #232327;background:#0F0F12;overflow:hidden;animation:rise .5s .18s ease both">
+      <sc-for list="{{ links }}" as="l" hint-placeholder-count="3">
+        <div style="position:relative;display:flex;align-items:center;gap:clamp(10px,3vw,14px);padding:14px 8px 14px clamp(12px,3.5vw,16px);border-bottom:1px solid #1A1A1E;transition:background .2s" style-hover="background:#151518">
+          <a href="{{ l.url }}" target="{{ l.target }}" rel="noopener" onClick="{{ l.click }}" style="position:absolute;inset:0" aria-label="{{ l.title }}"></a>
+          <span style="font-family:'Sora',sans-serif;font-size:12px;font-weight:700;color:#4A4A50;width:20px">{{ l.num }}</span>
+          <iconify-icon icon="{{ l.icon }}" style="font-size:22px;color:#FF5A64;flex:none"></iconify-icon>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:15px;font-weight:600;line-height:1.3">{{ l.title }}</span>
+            <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ l.sub }}</span>
           </div>
           <button onClick="{{ l.share }}" aria-label="{{ t.copy }}" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#6E6D73;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1C1C20;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:18px"></iconify-icon></button>
         </div>
@@ -63,23 +103,22 @@ a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
     </div>
 
     <sc-if value="{{ hasSellers }}" hint-placeholder-val="{{ false }}">
-      <span style="margin-top:8px;font-size:12px;font-weight:700;color:#6E6D73;letter-spacing:.12em;text-transform:uppercase">{{ t.sellers }}</span>
-      <div style="width:100%;display:flex;flex-direction:column;gap:10px">
+      <span style="margin-top:10px;font-size:11px;font-weight:700;color:#6E6D73;letter-spacing:.14em;text-transform:uppercase">{{ t.sellers }}</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
         <sc-for list="{{ sellerLinks }}" as="l" hint-placeholder-count="0">
-          <div style="position:relative;display:flex;align-items:center;gap:14px;padding:12px 10px 12px 12px;border-radius:18px;border:1px solid #1E1E23;background:#0F0F12;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px)">
-            <a href="{{ l.url }}" target="_blank" rel="noopener" onClick="{{ l.click }}" style="position:absolute;inset:0;border-radius:18px" aria-label="{{ l.title }}"></a>
-            <div style="width:52px;height:52px;flex:none;border-radius:13px;background-color:#1C1C20;background-image:{{ l.img }};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-weight:800;font-size:15px">{{ l.code }}</div>
-            <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
-              <span style="font-size:15px;font-weight:600;line-height:1.35">{{ l.title }}</span>
-              <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ l.sub }}</span>
+          <div style="position:relative;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;border:1px solid #232327;background:#0F0F12;transition:border-color .2s" style-hover="border-color:#E5202F">
+            <a href="{{ l.url }}" target="_blank" rel="noopener" onClick="{{ l.click }}" style="position:absolute;inset:0;border-radius:16px" aria-label="{{ l.title }}"></a>
+            <div style="width:40px;height:40px;flex:none;border-radius:11px;background-color:#1C1C20;background-image:{{ l.img }};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:13px">{{ l.code }}</div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+              <span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.title }}</span>
+              <span style="font-size:11px;color:#A1A0A6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.sub }}</span>
             </div>
-            <button onClick="{{ l.share }}" aria-label="{{ t.copy }}" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#6E6D73;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1C1C20;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:18px"></iconify-icon></button>
           </div>
         </sc-for>
       </div>
     </sc-if>
 
-    <a href="./" style="margin-top:14px;display:flex;align-items:center;gap:8px;font-size:12px;color:#6E6D73" style-hover="color:#F5F4F2"><img src="assets/fs-logo.png" alt="" style="width:18px;height:18px;object-fit:contain">fsfinds.com</a>
+    <a href="./" style="margin:18px auto 0;display:flex;align-items:center;gap:8px;font-size:12px;color:#6E6D73" style-hover="color:#F5F4F2"><img src="assets/fs-logo.png" alt="" style="width:18px;height:18px;object-fit:contain">fsfinds.com</a>
   </div>
 
   <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
@@ -87,7 +126,7 @@ a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;tagline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Finds verificados da China · CSSBuy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Perfil&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.instagram.com/fsfindsz&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.tiktok.com/@fsfindsz&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;youtube&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.youtube.com/@fsfinds&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;discord&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://discord.gg/rWN9wENgXu&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;tutorialUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;signupLink&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://cssb.uy/u/fsfinds&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;tagline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Finds verificados da China · CSSBuy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Perfil&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.instagram.com/fsfindsz&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;tiktok&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.tiktok.com/@fsfindsz&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;youtube&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.youtube.com/@fsfinds&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;discord&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://discord.gg/rWN9wENgXu&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Redes&quot;},&quot;tutorialUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://youtu.be/rLOKDySnBNI&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;signupLink&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://cssb.uy/u/fsfinds&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;}}">
 const SB_URL='https://zpylgnbppleajzngxgxb.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpweWxnbmJwcGxlYWp6bmd4Z3hiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMjk0MTQsImV4cCI6MjEwNzkwNTQxNH0.EI68QGfbglxM7Upa_YxRfk9k43024kthSX7q1TqfUwo';
 let SB=null;function sb(){if(!SB&&window.supabase){try{SB=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){}}return SB;}
 function geo(){try{return JSON.parse(localStorage.getItem('fsf_geo')||'null');}catch(e){return null;}}
@@ -118,27 +157,30 @@ class Component extends DCLogic {
     (navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).catch(()=>{}).finally(()=>{this.setState({copied:key,toastOn:true});clearTimeout(this.t);this.t=setTimeout(()=>this.setState({copied:null,toastOn:false}),1600);});}
   renderVals(){
     const p=this.props,st=this.state,set=st.settings;const en=st.lang==='en';
-    const t=en?{card:'Click here to create your CSSBuy account and get tons of coupons!',sellers:'Favorite sellers',copied:'Link copied',copy:'Copy link'}:{card:'Clique aqui para criar sua conta na CSSBuy e ganhar vários cupons!',sellers:'Vendedores parceiros',copied:'Link copiado',copy:'Copiar link'};
-    const code=set.promoCode||'FSFINDS';
+    const t=en?{kicker:'Welcome gift',card:'Tons of coupons waiting for you on CSSBuy',cardCta:'FsFinds invite',classTag:'Free class on how to import',classTitle:'How to import from China, step by step',classSub:'From sign-up to the package at your door',groups:'Join the crew',tools:'Tools',sellers:'Favorite sellers',copied:'Link copied',copy:'Copy link'}
+      :{kicker:'Presente de boas-vindas',card:'Muitos Cupons te esperando na CSSBuy',cardCta:'Convite FsFinds',classTag:'Aula Gratuita de como importar',classTitle:'Como importar da China, passo a passo',classSub:'Do cadastro até o pacote na sua porta',groups:'Cola com a gente',tools:'Ferramentas',sellers:'Vendedores favoritos',copied:'Link copiado',copy:'Copiar link'};
     const sl=set.signupLink&&!/24Fo|cssbuy\.com\/fsfinds/.test(set.signupLink)?set.signupLink:'';
     const signupLink=sl||p.signupLink||'https://cssb.uy/u/fsfinds';
+    const tutorialUrl=p.tutorialUrl||'https://youtu.be/rLOKDySnBNI';
     const socials=[['Instagram','mdi:instagram',p.instagram||'https://www.instagram.com/fsfindsz'],['TikTok','ic:baseline-tiktok',p.tiktok||'https://www.tiktok.com/@fsfindsz'],['YouTube','mdi:youtube',p.youtube||'https://www.youtube.com/@fsfinds'],['Discord','ic:baseline-discord',p.discord||'https://discord.gg/rWN9wENgXu'],['WhatsApp','mdi:whatsapp',p.whatsapp??'']].filter(s=>s[2]).map(([label,icon,url])=>({label,icon,url,click:()=>this.track('bio_click',{link:label.toLowerCase()})}));
-    const shareIcon=k=>st.copied===k?'ph:check-bold':'ph:dots-three-vertical-bold';
+    const shareIcon=k=>st.copied===k?'ph:check-bold':'ph:copy';
+    const community=[
+      ['whatsapp',en?'WhatsApp group':'Grupo no WhatsApp',en?'New finds and drops on your phone':'Achados e drops direto no celular',p.whatsappGroup||'https://chat.whatsapp.com/CAzRgZ1ETAiFYVlDqVAru7','mdi:whatsapp','#25D366','rgba(37,211,102,.08)','rgba(37,211,102,.28)'],
+      ['discord',en?'Discord community':'Comunidade no Discord',en?'Finds, QCs and questions':'Finds, QCs e dúvidas com a galera',p.discord||'https://discord.gg/rWN9wENgXu','ic:baseline-discord','#5865F2','rgba(88,101,242,.1)','rgba(88,101,242,.32)'],
+    ].map(([k,title,sub,url,icon,color,bg,border])=>({title,sub,url,icon,color,bg,border,click:()=>this.track('bio_click',{link:k})}));
     const L=[
-      ['whatsapp',en?'Join the Fs Finds WhatsApp group':'Entre no grupo Fs Finds no WhatsApp',en?'New finds and drops straight to your phone':'Novos achados e drops direto no seu celular',p.whatsappGroup||'https://chat.whatsapp.com/CAzRgZ1ETAiFYVlDqVAru7','mdi:whatsapp','#25D366'],
-      ['discord',en?'Join the Fs Finds community on Discord':'Entre na comunidade Fs Finds no Discord',en?'Finds, QCs and questions with the crew':'Finds, QCs e dúvidas com a galera',p.discord||'https://discord.gg/rWN9wENgXu','ic:baseline-discord','#5865F2'],
-      ['site',en?'Explore every find on FSFINDS':'Explore todos os finds no FSFINDS',en?'Spreadsheet with photos, prices and QC':'Planilha com fotos, preços e QC','./shop','ph:storefront-fill','#E5202F'],
-      ['qc',en?'Find QC photos for any item':'Encontre fotos de QC de qualquer item',en?'Paste a Taobao, Weidian or 1688 link':'Cole o link da Taobao, Weidian ou 1688','https://www.fsfinds.com/tools/qc','ph:camera-fill','#1C1C20'],
-      ['track',en?'Track your package':'Rastreie seu pacote',en?'Follow your shipment in real time':'Acompanhe seu envio em tempo real','https://www.fsfinds.com/tools/tracker','ph:package-fill','#1C1C20'],
+      ['site',en?'Explore every find':'Explore todos os finds',en?'Photos, prices and QC in one place':'Fotos, preços e QC num lugar só','./shop','ph:storefront-fill'],
+      ['qc',en?'QC photo finder':'Buscador de fotos de QC',en?'Paste a Taobao, Weidian or 1688 link':'Cole o link da Taobao, Weidian ou 1688','https://www.fsfinds.com/tools/qc','ph:camera-fill'],
+      ['track',en?'Package tracker':'Rastreie seu pacote',en?'Follow your shipment in real time':'Acompanhe seu envio em tempo real','https://www.fsfinds.com/tools/tracker','ph:package-fill'],
     ];
-    if(p.tutorialUrl)L.push(['tutorial',en?'Tutorial: how to buy with CSSBuy':'Tutorial: como comprar pela CSSBuy',en?'Step by step from sign-up to delivery':'Passo a passo do cadastro até a entrega',p.tutorialUrl,'ph:play-circle-fill','#1C1C20']);
-    const links=L.map(([k,title,sub,url,icon,tile])=>({title,sub,url,target:/^https?:/.test(url)&&!/fsfinds\.com/.test(url)?'_blank':'_self',icon,showIcon:true,code:'',tileBg:tile,img:'none',shareIcon:shareIcon(k),
+    const links=L.map(([k,title,sub,url,icon],i)=>({num:String(i+1).padStart(2,'0'),title,sub,url,target:/^https?:/.test(url)&&!/fsfinds\.com/.test(url)?'_blank':'_self',icon,shareIcon:shareIcon(k),
       click:()=>this.track('bio_click',{link:k}),share:e=>{e.preventDefault();e.stopPropagation();this.copy(url,k);}}));
     const sellerLinks=st.sellers.filter(s=>!s.hidden).map(s=>{
       const url=(s.platform==='Weidian'&&/^\d+$/.test(String(s.shop||'')))?`https://www.cssbuy.com/shop-micro-${s.shop}.html?promotionCode=1614db7799597e7c`:(/^https?:\/\//i.test(s.storeUrl||'')?s.storeUrl:`./sellers/${encodeURIComponent(s.id)}`);
-      return{title:s.name,sub:[s.tag,s.platform].filter(Boolean).join(' · '),url,code:s.logo?'':(s.code||s.name.slice(0,2).toUpperCase()),img:/^https?:\/\//i.test(s.logo||'')?`url("${String(s.logo).replace(/["'()\\\s]/g,c=>encodeURIComponent(c))}")`:'none',shareIcon:shareIcon('s'+s.id),
-        click:()=>this.track('bio_click',{seller:s.id}),share:e=>{e.preventDefault();e.stopPropagation();this.copy(url,'s'+s.id);}};});
-    return{t,tagline:en?'Verified finds from China · CSSBuy':(p.tagline??'Finds verificados da China · CSSBuy'),socials,signupLink,links,sellerLinks,hasSellers:sellerLinks.length>0,toastOn:st.toastOn,
+      return{title:s.name,sub:[s.tag,s.platform].filter(Boolean).join(' · '),url,code:s.logo?'':(s.code||s.name.slice(0,2).toUpperCase()),img:/^https?:\/\//i.test(s.logo||'')?`url("${String(s.logo).replace(/["'()\\\s]/g,c=>encodeURIComponent(c))}")`:'none',
+        click:()=>this.track('bio_click',{seller:s.id})};});
+    return{t,tagline:en?'Verified finds from China · CSSBuy':(p.tagline??'Finds verificados da China · CSSBuy'),socials,signupLink,tutorialUrl,community,links,sellerLinks,hasSellers:sellerLinks.length>0,toastOn:st.toastOn,
+      trackTutorial:()=>this.track('bio_click',{link:'tutorial'}),
       trackSignup:()=>{this.track('bio_click',{link:'cssbuy'});this.track('signup',{from:'bio'});}};
   }
 }
