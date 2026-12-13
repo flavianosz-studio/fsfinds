@@ -21,108 +21,93 @@
 body{margin:0;background:#070708;color:#F5F4F2;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#F5F4F2;text-decoration:none}a:hover{color:#FF3B47}
 *{box-sizing:border-box}::selection{background:#E5202F;color:#fff}
+@keyframes fsSnow{0%{transform:translate3d(0,-10vh,0)}100%{transform:translate3d(var(--dx),110vh,0)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </helmet>
-<div style="min-height:100vh;position:relative;overflow:hidden;display:flex;justify-content:center;padding:clamp(20px,5vw,28px) clamp(12px,4vw,16px) 48px;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px">
-  <div style="position:absolute;top:-260px;right:-180px;width:620px;height:620px;background:radial-gradient(closest-side,rgba(229,32,47,.32),transparent);pointer-events:none"></div>
-  <div style="position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px">
+<div style="min-height:100vh;position:relative;display:flex;justify-content:center;padding:clamp(36px,9vw,56px) clamp(14px,4vw,18px) 48px;background:#09090A">
+  <div style="position:absolute;top:0;left:0;right:0;height:320px;background:radial-gradient(60% 100% at 50% 0%,rgba(229,32,47,.16),transparent);pointer-events:none"></div>
+  {{ snow }}
+  <div style="position:relative;width:100%;max-width:460px;display:flex;flex-direction:column;gap:12px">
 
-    <div style="display:flex;align-items:center;gap:16px;padding:6px 2px 10px;animation:rise .5s ease both">
-      <div style="position:relative;flex:none">
-        <div style="width:clamp(68px,20vw,84px);height:clamp(68px,20vw,84px);border-radius:22px;background:#0E0E10;border:1px solid #2A2A30;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 18px 40px -18px rgba(229,32,47,.9)">
-          <img src="assets/fs-logo.png" alt="FsFinds" style="width:78%;height:78%;object-fit:contain;transform:rotate(6deg)">
-        </div>
-        <span style="position:absolute;right:-4px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#2BD576;border:3px solid #070708"></span>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:14px;animation:rise .5s ease both">
+      <div style="position:relative">
+        <div style="width:92px;height:92px;border-radius:50%;background:#111114;border:1px solid #26262B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(229,32,47,.08)"><img src="assets/fs-logo.png" alt="FsFinds" style="width:64px;height:64px;object-fit:contain"></div>
+        <svg aria-hidden="true" viewBox="0 0 100 50" width="100" height="50" style="position:absolute;left:-4px;top:-4px;pointer-events:none;overflow:visible"><defs><radialGradient id="fsSnowG" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".55" stop-color="#F4F7FB"></stop><stop offset="1" stop-color="#C9D6E6"></stop></radialGradient><filter id="fsSnowF" x="-10%" y="-30%" width="120%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feOffset in="d" dy="-2.2" result="o"></feOffset><feGaussianBlur in="o" stdDeviation="1.4" result="ob"></feGaussianBlur><feComposite in="d" in2="ob" operator="out" result="edge"></feComposite><feFlood flood-color="#8FA6C4" flood-opacity=".75"></feFlood><feComposite in2="edge" operator="in" result="sh"></feComposite><feComposite in="sh" in2="d" operator="in" result="sh2"></feComposite><feMerge><feMergeNode in="d"></feMergeNode><feMergeNode in="sh2"></feMergeNode></feMerge></filter><filter id="fsSnowS" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur stdDeviation="1.8"></feGaussianBlur></filter></defs><path d="M5.4,38.9 C5.3,36.8 4.8,30.4 5.9,26.5 C6.9,22.6 9.4,19.0 11.7,15.5 C14.1,12.1 16.7,8.0 20.1,5.6 C23.5,3.2 28.3,2.8 32.2,1.1 C36.1,-0.5 39.5,-3.5 43.4,-4.1 C47.2,-4.7 51.7,-3.2 55.5,-2.7 C59.4,-2.3 63.0,-2.7 66.7,-1.4 C70.4,0.0 74.5,2.8 77.8,5.5 C81.2,8.1 84.2,11.3 86.7,14.6 C89.2,17.9 91.5,21.2 92.9,25.3 C94.2,29.3 94.5,36.6 94.6,38.9 C94.8,41.2 94.7,39.8 93.7,39.1 C92.6,38.4 89.8,36.1 88.5,34.5 C87.1,32.9 86.8,30.6 85.5,29.5 C84.2,28.4 82.4,27.7 80.7,27.7 C79.1,27.6 76.0,29.8 75.6,29.2 C75.3,28.7 78.4,26.1 78.6,24.2 C78.8,22.4 78.3,19.9 76.7,18.2 C75.1,16.5 71.6,15.6 69.0,14.2 C66.5,12.9 63.9,10.8 61.4,10.1 C59.0,9.4 56.3,9.8 54.2,10.2 C52.1,10.6 49.9,11.0 48.7,12.5 C47.5,14.0 47.6,19.0 46.8,19.2 C45.9,19.3 45.1,14.9 43.6,13.6 C42.0,12.2 39.6,10.8 37.3,11.0 C35.0,11.2 32.3,13.6 29.8,14.9 C27.2,16.3 23.8,17.5 22.2,19.2 C20.6,20.8 20.2,23.3 20.1,24.9 C20.1,26.6 22.5,28.4 22.0,28.9 C21.6,29.4 18.9,27.2 17.3,27.9 C15.6,28.6 13.9,31.3 12.1,33.1 C10.3,35.0 7.5,38.2 6.3,39.1 C5.2,40.1 5.4,41.0 5.4,38.9 Z" fill="#000" opacity=".55" transform="translate(0 2.5)" filter="url(#fsSnowS)"></path><path d="M5.4,38.9 C5.3,36.8 4.8,30.4 5.9,26.5 C6.9,22.6 9.4,19.0 11.7,15.5 C14.1,12.1 16.7,8.0 20.1,5.6 C23.5,3.2 28.3,2.8 32.2,1.1 C36.1,-0.5 39.5,-3.5 43.4,-4.1 C47.2,-4.7 51.7,-3.2 55.5,-2.7 C59.4,-2.3 63.0,-2.7 66.7,-1.4 C70.4,0.0 74.5,2.8 77.8,5.5 C81.2,8.1 84.2,11.3 86.7,14.6 C89.2,17.9 91.5,21.2 92.9,25.3 C94.2,29.3 94.5,36.6 94.6,38.9 C94.8,41.2 94.7,39.8 93.7,39.1 C92.6,38.4 89.8,36.1 88.5,34.5 C87.1,32.9 86.8,30.6 85.5,29.5 C84.2,28.4 82.4,27.7 80.7,27.7 C79.1,27.6 76.0,29.8 75.6,29.2 C75.3,28.7 78.4,26.1 78.6,24.2 C78.8,22.4 78.3,19.9 76.7,18.2 C75.1,16.5 71.6,15.6 69.0,14.2 C66.5,12.9 63.9,10.8 61.4,10.1 C59.0,9.4 56.3,9.8 54.2,10.2 C52.1,10.6 49.9,11.0 48.7,12.5 C47.5,14.0 47.6,19.0 46.8,19.2 C45.9,19.3 45.1,14.9 43.6,13.6 C42.0,12.2 39.6,10.8 37.3,11.0 C35.0,11.2 32.3,13.6 29.8,14.9 C27.2,16.3 23.8,17.5 22.2,19.2 C20.6,20.8 20.2,23.3 20.1,24.9 C20.1,26.6 22.5,28.4 22.0,28.9 C21.6,29.4 18.9,27.2 17.3,27.9 C15.6,28.6 13.9,31.3 12.1,33.1 C10.3,35.0 7.5,38.2 6.3,39.1 C5.2,40.1 5.4,41.0 5.4,38.9 Z" fill="url(#fsSnowG)" filter="url(#fsSnowF)"></path><circle cx="30" cy="6" r="1.1" fill="#FFFFFF" opacity=".95"></circle><circle cx="44" cy="1.5" r="0.9" fill="#FFFFFF" opacity=".95"></circle><circle cx="58" cy="2.5" r="1.2" fill="#FFFFFF" opacity=".95"></circle><circle cx="70" cy="5" r="0.8" fill="#FFFFFF" opacity=".95"></circle><circle cx="22" cy="14" r="0.7" fill="#FFFFFF" opacity=".95"></circle><circle cx="80" cy="12" r="0.9" fill="#FFFFFF" opacity=".95"></circle><circle cx="50" cy="6" r="0.6" fill="#FFFFFF" opacity=".95"></circle><circle cx="36" cy="9" r="0.6" fill="#FFFFFF" opacity=".95"></circle><circle cx="64" cy="8" r="0.7" fill="#FFFFFF" opacity=".95"></circle></svg>
+        <span style="position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:#2BD576;border:3px solid #09090A"></span>
       </div>
-      <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-        <h1 style="margin:0;font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(28px,8vw,34px);letter-spacing:-.04em;line-height:1">FsFinds</h1>
-        <span style="font-size:14px;color:#A1A0A6;line-height:1.4">{{ tagline }}</span>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
-          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
-            <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" onClick="{{ s.click }}" style="width:36px;height:36px;border-radius:11px;border:1px solid #232327;background:#0F0F12;display:flex;align-items:center;justify-content:center;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px)"><iconify-icon icon="{{ s.icon }}" style="font-size:18px"></iconify-icon></a>
-          </sc-for>
-        </div>
+      <h1 style="margin:6px 0 0;font-family:'Sora',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1">FsFinds</h1>
+      <span style="font-size:14px;color:#8E8D94;text-align:center">{{ tagline }}</span>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
+          <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" onClick="{{ s.click }}" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9C8CE;transition:background .2s,color .2s" style-hover="background:#16161A;color:#fff"><iconify-icon icon="{{ s.icon }}" style="font-size:21px"></iconify-icon></a>
+        </sc-for>
       </div>
     </div>
 
-    <a href="{{ signupLink }}" target="_blank" rel="noopener" onClick="{{ trackSignup }}" style="position:relative;display:grid;grid-template-columns:38% minmax(0,1fr);border-radius:22px;overflow:hidden;background:#E5202F;color:#fff;animation:rise .5s .06s ease both;transition:transform .2s,box-shadow .3s" style-hover="transform:translateY(-3px);box-shadow:0 26px 60px -22px rgba(229,32,47,.95);color:#fff">
-      <div style="background:#FDFDFB;display:flex;align-items:center;justify-content:center;padding:clamp(8px,3vw,14px);border-right:2px dashed #E5202F"><img src="assets/cssbuy-logo.png" alt="CSSBuy" style="width:100%;max-width:150px;aspect-ratio:1;object-fit:contain"></div>
-      <span style="position:absolute;left:calc(38% - 11px);top:-11px;width:22px;height:22px;border-radius:50%;background:#070708"></span>
-      <span style="position:absolute;left:calc(38% - 11px);bottom:-11px;width:22px;height:22px;border-radius:50%;background:#070708"></span>
-      <div style="display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(14px,4vw,18px) clamp(12px,4vw,18px) clamp(14px,4vw,18px) clamp(14px,4.5vw,20px);min-width:0">
-        <span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFE1E3"><iconify-icon icon="ph:gift-fill" style="font-size:15px"></iconify-icon>{{ t.kicker }}</span>
-        <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(18px,5vw,23px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance">{{ t.card }}</span>
-        <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff">{{ t.cardCta }}<iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+    <a href="{{ signupLink }}" target="_blank" rel="noopener" onClick="{{ trackSignup }}" style="position:relative;display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;background:linear-gradient(180deg,#1A0C0E,#111114);border:1px solid rgba(229,32,47,.45);animation:rise .5s .06s ease both;transition:transform .2s,border-color .2s,box-shadow .3s" style-hover="transform:translateY(-2px);border-color:#E5202F;box-shadow:0 18px 44px -22px rgba(229,32,47,.8);color:#F5F4F2">
+      <div style="width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:#fff"><img src="assets/cssbuy-logo.png" alt="CSSBuy" style="width:100%;height:100%;object-fit:contain"></div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#FF5A64"><iconify-icon icon="ph:gift-fill" style="font-size:14px"></iconify-icon>{{ t.kicker }}</span>
+        <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance">{{ t.card }}</span>
+        <span style="font-size:12px;color:#8E8D94">{{ t.cardCta }}</span>
+      </div>
+      <span style="width:36px;height:36px;flex:none;border-radius:50%;background:#E5202F;color:#fff;display:flex;align-items:center;justify-content:center"><iconify-icon icon="ph:arrow-right-bold" style="font-size:16px"></iconify-icon></span>
+    </a>
+
+    <a href="{{ tutorialUrl }}" target="_blank" rel="noopener" onClick="{{ trackTutorial }}" style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;background:#111114;border:1px solid #1D1D21;animation:rise .5s .1s ease both;transition:transform .2s,border-color .2s" style-hover="transform:translateY(-2px);border-color:#2E2E34;color:#F5F4F2">
+      <div style="position:relative;width:clamp(88px,26vw,108px);flex:none;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background-color:#1C1C20;background-image:url('https://img.youtube.com/vi/rLOKDySnBNI/hqdefault.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center">
+        <span style="width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center"><iconify-icon icon="ph:play-fill" style="font-size:13px;color:#fff"></iconify-icon></span>
+      </div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#FF5A64;line-height:1.3"><iconify-icon icon="mdi:youtube" style="font-size:14px;flex:none"></iconify-icon>{{ t.classTag }}</span>
+        <span style="font-size:15px;font-weight:600;line-height:1.3;text-wrap:pretty">{{ t.classTitle }}</span>
+        <span style="font-size:12px;color:#8E8D94;line-height:1.4">{{ t.classSub }}</span>
       </div>
     </a>
 
-    <a href="{{ tutorialUrl }}" target="_blank" rel="noopener" onClick="{{ trackTutorial }}" style="display:flex;align-items:center;gap:14px;padding:10px;border-radius:20px;border:1px solid #232327;background:#0F0F12;animation:rise .5s .1s ease both;transition:border-color .2s,transform .2s" style-hover="border-color:#E5202F;transform:translateY(-2px);color:#F5F4F2">
-      <div style="position:relative;width:clamp(92px,30vw,132px);flex:none;aspect-ratio:16/9;border-radius:12px;background-color:#1C1C20;background-image:url('https://img.youtube.com/vi/rLOKDySnBNI/hqdefault.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center">
-        <span style="width:34px;height:34px;border-radius:50%;background:#E5202F;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5)"><iconify-icon icon="ph:play-fill" style="font-size:18px;color:#fff"></iconify-icon></span>
-      </div>
-      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-        <span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FF5A64;line-height:1.3"><iconify-icon icon="mdi:youtube" style="font-size:15px;flex:none"></iconify-icon>{{ t.classTag }}</span>
-        <span style="font-family:'Sora',sans-serif;font-size:clamp(14px,3.8vw,15px);font-weight:700;line-height:1.3;text-wrap:pretty">{{ t.classTitle }}</span>
-        <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ t.classSub }}</span>
-      </div>
-    </a>
-
-    <span style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#6E6D73;letter-spacing:.14em;text-transform:uppercase"><span style="width:7px;height:7px;border-radius:50%;background:#2BD576;animation:pulse 1.6s ease infinite"></span>{{ t.groups }}</span>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;animation:rise .5s .14s ease both">
+    <span style="margin-top:14px;padding:0 6px;font-size:12px;font-weight:600;color:#7A7980;letter-spacing:.02em">{{ t.groups }}</span>
+    <div style="display:flex;flex-direction:column;border-radius:20px;background:#111114;border:1px solid #1D1D21;overflow:hidden;animation:rise .5s .14s ease both">
       <sc-for list="{{ community }}" as="c" hint-placeholder-count="2">
-        <div style="position:relative;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:20px;background:{{ c.bg }};border:1px solid {{ c.border }};transition:transform .2s" style-hover="transform:translateY(-2px)">
-          <a href="{{ c.url }}" target="_blank" rel="noopener" onClick="{{ c.click }}" aria-label="{{ c.title }}" style="position:absolute;inset:0;border-radius:20px"></a>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span style="width:42px;height:42px;border-radius:13px;background:{{ c.color }};display:flex;align-items:center;justify-content:center"><iconify-icon icon="{{ c.icon }}" style="font-size:24px;color:#fff"></iconify-icon></span>
-            <iconify-icon icon="ph:arrow-up-right-bold" style="font-size:16px;color:#A1A0A6"></iconify-icon>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px">
-            <span style="font-family:'Sora',sans-serif;font-size:15px;font-weight:700;line-height:1.25">{{ c.title }}</span>
-            <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ c.sub }}</span>
-          </div>
-        </div>
+        <a href="{{ c.url }}" target="_blank" rel="noopener" onClick="{{ c.click }}" style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px;border-bottom:1px solid #1A1A1E;transition:background .2s" style-hover="background:#16161A;color:#F5F4F2">
+          <span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{ c.color }};display:flex;align-items:center;justify-content:center"><iconify-icon icon="{{ c.icon }}" style="font-size:22px;color:#fff"></iconify-icon></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{ c.title }}</span><span style="font-size:12px;color:#8E8D94">{{ c.sub }}</span></span>
+          <iconify-icon icon="ph:caret-right-bold" style="font-size:14px;color:#55545A;flex:none"></iconify-icon>
+        </a>
       </sc-for>
     </div>
 
-    <span style="margin-top:10px;font-size:11px;font-weight:700;color:#6E6D73;letter-spacing:.14em;text-transform:uppercase">{{ t.tools }}</span>
-    <div style="display:flex;flex-direction:column;border-radius:20px;border:1px solid #232327;background:#0F0F12;overflow:hidden;animation:rise .5s .18s ease both">
+    <span style="margin-top:14px;padding:0 6px;font-size:12px;font-weight:600;color:#7A7980;letter-spacing:.02em">{{ t.tools }}</span>
+    <div style="display:flex;flex-direction:column;border-radius:20px;background:#111114;border:1px solid #1D1D21;overflow:hidden;animation:rise .5s .18s ease both">
       <sc-for list="{{ links }}" as="l" hint-placeholder-count="3">
-        <div style="position:relative;display:flex;align-items:center;gap:clamp(10px,3vw,14px);padding:14px 8px 14px clamp(12px,3.5vw,16px);border-bottom:1px solid #1A1A1E;transition:background .2s" style-hover="background:#151518">
+        <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px;border-bottom:1px solid #1A1A1E;transition:background .2s;padding-right:6px" style-hover="background:#16161A">
           <a href="{{ l.url }}" target="{{ l.target }}" rel="noopener" onClick="{{ l.click }}" style="position:absolute;inset:0" aria-label="{{ l.title }}"></a>
-          <span style="font-family:'Sora',sans-serif;font-size:12px;font-weight:700;color:#4A4A50;width:20px">{{ l.num }}</span>
-          <iconify-icon icon="{{ l.icon }}" style="font-size:22px;color:#FF5A64;flex:none"></iconify-icon>
-          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
-            <span style="font-size:15px;font-weight:600;line-height:1.3">{{ l.title }}</span>
-            <span style="font-size:12px;color:#A1A0A6;line-height:1.4">{{ l.sub }}</span>
-          </div>
-          <button onClick="{{ l.share }}" aria-label="{{ t.copy }}" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#6E6D73;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1C1C20;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:18px"></iconify-icon></button>
+          <span style="width:40px;height:40px;flex:none;border-radius:12px;background:#1A1A1E;display:flex;align-items:center;justify-content:center"><iconify-icon icon="{{ l.icon }}" style="font-size:20px;color:#FF5A64"></iconify-icon></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{ l.title }}</span><span style="font-size:12px;color:#8E8D94;line-height:1.4">{{ l.sub }}</span></span>
+          <button onClick="{{ l.share }}" aria-label="{{ t.copy }}" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border:none;border-radius:12px;background:transparent;color:#55545A;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#1F1F24;color:#F5F4F2"><iconify-icon icon="{{ l.shareIcon }}" style="font-size:17px"></iconify-icon></button>
         </div>
       </sc-for>
     </div>
 
     <sc-if value="{{ hasSellers }}" hint-placeholder-val="{{ false }}">
-      <span style="margin-top:10px;font-size:11px;font-weight:700;color:#6E6D73;letter-spacing:.14em;text-transform:uppercase">{{ t.sellers }}</span>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+      <span style="margin-top:14px;padding:0 6px;font-size:12px;font-weight:600;color:#7A7980;letter-spacing:.02em">{{ t.sellers }}</span>
+      <div style="display:flex;flex-direction:column;border-radius:20px;background:#111114;border:1px solid #1D1D21;overflow:hidden">
         <sc-for list="{{ sellerLinks }}" as="l" hint-placeholder-count="0">
-          <div style="position:relative;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;border:1px solid #232327;background:#0F0F12;transition:border-color .2s" style-hover="border-color:#E5202F">
-            <a href="{{ l.url }}" target="_blank" rel="noopener" onClick="{{ l.click }}" style="position:absolute;inset:0;border-radius:16px" aria-label="{{ l.title }}"></a>
-            <div style="width:40px;height:40px;flex:none;border-radius:11px;background-color:#1C1C20;background-image:{{ l.img }};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:13px">{{ l.code }}</div>
-            <div style="flex:1;min-width:0;display:flex;flex-direction:column">
-              <span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.title }}</span>
-              <span style="font-size:11px;color:#A1A0A6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.sub }}</span>
-            </div>
-          </div>
+          <a href="{{ l.url }}" target="_blank" rel="noopener" onClick="{{ l.click }}" style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px;border-bottom:1px solid #1A1A1E;transition:background .2s" style-hover="background:#16161A;color:#F5F4F2">
+            <span style="width:40px;height:40px;flex:none;border-radius:12px;background-color:#1A1A1E;background-image:{{ l.img }};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:13px">{{ l.code }}</span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.title }}</span><span style="font-size:12px;color:#8E8D94;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ l.sub }}</span></span>
+            <iconify-icon icon="ph:caret-right-bold" style="font-size:14px;color:#55545A;flex:none"></iconify-icon>
+          </a>
         </sc-for>
       </div>
     </sc-if>
 
-    <a href="./" style="margin:18px auto 0;display:flex;align-items:center;gap:8px;font-size:12px;color:#6E6D73" style-hover="color:#F5F4F2"><img src="assets/fs-logo.png" alt="" style="width:18px;height:18px;object-fit:contain">fsfinds.com</a>
+    <a href="./" style="margin:24px auto 0;display:flex;align-items:center;gap:8px;font-size:12px;color:#55545A" style-hover="color:#F5F4F2"><img src="assets/fs-logo.png" alt="" style="width:16px;height:16px;object-fit:contain">fsfinds.com</a>
   </div>
 
   <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#151518;border:1px solid #2A2A30;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -15px #000;animation:rise .25s ease both">{{ t.copied }}</div>
+    <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16161A;border:1px solid #26262B;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -15px #000;animation:rise .25s ease both">{{ t.copied }}</div>
   </sc-if>
 </div>
 </x-dc>
@@ -145,6 +130,11 @@ function fsSrc(){try{const ss=sessionStorage.getItem('fsf_src');if(ss)return ss;
 function track(type,data){try{let vid=localStorage.getItem('fsf_vid');if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem('fsf_vid',vid);}
   const g=geo()||{};const ref=fsSrc();
   Q.push({type,vid,cc:g.cc||null,country:g.country||null,dev:innerWidth<760?'mobile':innerWidth<1100?'tablet':'desktop',ref,data:data||{}});clearTimeout(qt);qt=setTimeout(flush,1200);}catch(e){}}
+const FLAKES=Array.from({length:42},(_,i)=>({l:Math.random()*100,s:2+Math.random()*4,d:9+Math.random()*12,delay:-Math.random()*20,o:.35+Math.random()*.55,dx:(Math.random()*60-30)+'px'}));
+function snowLayer(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return null;}catch(e){}
+  return React.createElement('div',{'aria-hidden':'true',style:{position:'fixed',inset:0,pointerEvents:'none',overflow:'hidden',zIndex:5}},
+    FLAKES.map((f,i)=>React.createElement('span',{key:i,style:{position:'absolute',top:0,left:f.l+'%',width:f.s,height:f.s,borderRadius:'50%',background:'#fff',opacity:f.o,filter:f.s>4.5?'blur(1px)':'none','--dx':f.dx,animation:`fsSnow ${f.d}s linear ${f.delay}s infinite`,willChange:'transform'}})));}
+const SNOW=snowLayer();
 class Component extends DCLogic {
   state={copied:null,toastOn:false,sellers:[],settings:{},lang:(()=>{try{const u=localStorage.getItem('fsf_lang_user');if(u)return u;const g=geo();return g&&g.cc==='US'?'en':'pt';}catch(e){return 'pt';}})()};
   setLangFromGeo(){try{if(localStorage.getItem('fsf_lang_user'))return;const g=geo();const l=g&&g.cc==='US'?'en':'pt';if(l!==this.state.lang)this.setState({lang:l});document.documentElement.lang=l==='en'?'en':'pt-BR';}catch(e){}}
@@ -157,8 +147,8 @@ class Component extends DCLogic {
     (navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).catch(()=>{}).finally(()=>{this.setState({copied:key,toastOn:true});clearTimeout(this.t);this.t=setTimeout(()=>this.setState({copied:null,toastOn:false}),1600);});}
   renderVals(){
     const p=this.props,st=this.state,set=st.settings;const en=st.lang==='en';
-    const t=en?{kicker:'Welcome gift',card:'Tons of coupons waiting for you on CSSBuy',cardCta:'FsFinds invite',classTag:'Free class on how to import',classTitle:'How to import from China, step by step',classSub:'From sign-up to the package at your door',groups:'Join the crew',tools:'Tools',sellers:'Favorite sellers',copied:'Link copied',copy:'Copy link'}
-      :{kicker:'Presente de boas-vindas',card:'Muitos Cupons te esperando na CSSBuy',cardCta:'Convite FsFinds',classTag:'Aula Gratuita de como importar',classTitle:'Como importar da China, passo a passo',classSub:'Do cadastro até o pacote na sua porta',groups:'Cola com a gente',tools:'Ferramentas',sellers:'Vendedores favoritos',copied:'Link copiado',copy:'Copiar link'};
+    const t=en?{kicker:'Welcome gift',card:'Sign up free on CSSBuy and get coupons',cardCta:'Join with the FsFinds invite',classTag:'Free class on how to import',classTitle:'How to import from China, step by step',classSub:'From sign-up to the package at your door',groups:'Join the crew',tools:'Tools',sellers:'Favorite sellers',copied:'Link copied',copy:'Copy link'}
+      :{kicker:'Presente de boas-vindas',card:'Crie sua conta grátis na CSSBuy e ganhe cupons',cardCta:'Cadastre-se com o convite FsFinds',classTag:'Aula Gratuita de como importar',classTitle:'Como importar da China, passo a passo',classSub:'Do cadastro até o pacote na sua porta',groups:'Cola com a gente',tools:'Ferramentas',sellers:'Vendedores favoritos',copied:'Link copiado',copy:'Copiar link'};
     const sl=set.signupLink&&!/24Fo|cssbuy\.com\/fsfinds/.test(set.signupLink)?set.signupLink:'';
     const signupLink=sl||p.signupLink||'https://cssb.uy/u/fsfinds';
     const tutorialUrl=p.tutorialUrl||'https://youtu.be/rLOKDySnBNI';
@@ -179,7 +169,7 @@ class Component extends DCLogic {
       const url=(s.platform==='Weidian'&&/^\d+$/.test(String(s.shop||'')))?`https://www.cssbuy.com/shop-micro-${s.shop}.html?promotionCode=1614db7799597e7c`:(/^https?:\/\//i.test(s.storeUrl||'')?s.storeUrl:`./sellers/${encodeURIComponent(s.id)}`);
       return{title:s.name,sub:[s.tag,s.platform].filter(Boolean).join(' · '),url,code:s.logo?'':(s.code||s.name.slice(0,2).toUpperCase()),img:/^https?:\/\//i.test(s.logo||'')?`url("${String(s.logo).replace(/["'()\\\s]/g,c=>encodeURIComponent(c))}")`:'none',
         click:()=>this.track('bio_click',{seller:s.id})};});
-    return{t,tagline:en?'Verified finds from China · CSSBuy':(p.tagline??'Finds verificados da China · CSSBuy'),socials,signupLink,tutorialUrl,community,links,sellerLinks,hasSellers:sellerLinks.length>0,toastOn:st.toastOn,
+    return{snow:SNOW,t,tagline:en?'Verified finds from China · CSSBuy':(p.tagline??'Finds verificados da China · CSSBuy'),socials,signupLink,tutorialUrl,community,links,sellerLinks,hasSellers:sellerLinks.length>0,toastOn:st.toastOn,
       trackTutorial:()=>this.track('bio_click',{link:'tutorial'}),
       trackSignup:()=>{this.track('bio_click',{link:'cssbuy'});this.track('signup',{from:'bio'});}};
   }
