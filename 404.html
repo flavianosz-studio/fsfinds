@@ -241,7 +241,7 @@ input[type=range]{accent-color:#E5202F}
         <div style="position:relative;overflow:hidden;width:80px;height:80px;flex:none;border-radius:22px;background:#E5202F;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:28px;box-shadow:0 16px 40px -12px rgba(229,32,47,.8)">{{ seller.code }}<sc-if value="{{ seller.hasLogo }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background-color:#fff;background-image:{{ seller.logoBgImg }};background-size:cover;background-position:center"></div></sc-if></div>
         <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:220px"><h1 style="margin:0;font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(28px,4.5vw,44px);letter-spacing:-.04em;line-height:1.05">{{ seller.name }}</h1><span style="font-size:15px;color:#A1A0A6">{{ seller.tag }}</span></div>
         <button onClick="{{ seller.toggleSave }}" style="border:1px solid {{ seller.saveBorder }};background:{{ seller.saveBg }};color:#F5F4F2;padding:15px 18px;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s" style-active="transform:scale(.94)">{{ seller.saveLabel }}</button>
-        <a href="{{ seller.storeLink }}" target="_blank" onClick="{{ seller.trackStore }}" style="background:#E5202F;color:#fff;padding:15px 22px;border-radius:14px;font-size:14px;font-weight:700;transition:background .2s,transform .2s" style-hover="background:#FF3B47;color:#fff;transform:translateY(-2px)">Open store on {{ agentName }} ↗</a>
+        <a href="{{ seller.storeLink }}" target="_blank" onClick="{{ seller.trackStore }}" style="background:#E5202F;color:#fff;padding:15px 22px;border-radius:14px;font-size:14px;font-weight:700;transition:background .2s,transform .2s" style-hover="background:#FF3B47;color:#fff;transform:translateY(-2px)">Open store on {{ seller.storeOn }} ↗</a>
       </div>
       <p style="position:relative;margin:0;font-size:15px;line-height:1.6;color:#C9C8CC;max-width:640px">{{ seller.bio }}</p>
       <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">
@@ -723,7 +723,7 @@ function parseLink(u){
 }
 const sourceUrl=(p,id)=>p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`:p==='1688'?`https://detail.1688.com/offer/${id}.html`:`https://weidian.com/item.html?itemID=${id}`;
 
-function cssShop(shop,name,code){const id=String(shop);return 'https://www.cssbuy.com/shop/shopSearch?type=shop&search=&shopType=micro&shopInfo='+encodeURIComponent(JSON.stringify({name:name||'',shopId:'',url:'https://weidian.com/?userid='+id,image:'',rate:5,favoriteTime:'',source:'micro'}))+'&promotionCode='+encodeURIComponent(code);}
+function weidianShop(shop){const id=encodeURIComponent(String(shop));return `https://shop${id}.v.weidian.com/?userid=${id}`;}
 class Component extends DCLogic {
   state={page:'home',prev:'home',cat:'all',homeCat:'all',query:'',sort:'featured',sellerFilter:'all',sellerId:null,productId:null,tool:'track',...fsParse(),
     favs:JSON.parse(localStorage.getItem('fsf_favs')||'[]'),favSellers:JSON.parse(localStorage.getItem('fsf_fav_sellers')||'[]'),user:null,auth:null,lang:(()=>{try{return localStorage.getItem('fsf_lang')||'en';}catch(e){return 'en';}})(),aEmail:'',aPw:'',aBusy:false,aMsg:'',aErr:'',acctTab:'finds',recent:JSON.parse(localStorage.getItem('fsf_tracks')||'[]'),
@@ -865,7 +865,7 @@ class Component extends DCLogic {
     const shopTitle=st.cat==='all'?'All finds':CATS.find(c=>c[0]===st.cat)[1];
     const sObj=fsSellerFind(st.sellerId)||SELLERS[0];
     const sItems=PRODUCTS.filter(p=>p.seller===sObj.id);
-    const seller={...sObj,storeLink:(sObj.platform==='Weidian'&&sObj.shop)?cssShop(sObj.shop,sObj.name,code):(sObj.storeUrl||`https://www.cssbuy.com/?promotionCode=${code}`),
+    const seller={...sObj,storeOn:((sObj.platform==='Weidian'&&sObj.shop)||sObj.storeUrl)?(sObj.platform||'site'):'CSSBuy',storeLink:(sObj.platform==='Weidian'&&sObj.shop)?weidianShop(sObj.shop):(sObj.storeUrl||`https://www.cssbuy.com/?promotionCode=${code}`),
       trackStore:()=>fsTrack('store',{seller:sObj.id}),toggleSave:()=>this.toggleSellerFav(sObj.id),saveLabel:st.favSellers.includes(sObj.id)?'♥ Saved':'♡ Save seller',saveBg:st.favSellers.includes(sObj.id)?'#E5202F':'transparent',saveBorder:st.favSellers.includes(sObj.id)?'#E5202F':'#2A2A30',facts:[{k:'Rating',v:'★ '+sObj.rating},{k:'Finds',v:String(sItems.length)},{k:'Platform',v:sObj.platform},{k:'Ships in',v:sObj.ship},{k:'Partner since',v:sObj.since}]};
     const pObj=PRODUCTS.find(p=>p.id===st.productId)||PRODUCTS[0];
     const pc=this.card(pObj),pFav=st.favs.includes(pObj.id),pSeller=sellerOf(pObj.seller);
