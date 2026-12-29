@@ -1,5 +1,5 @@
 {
- "version": 1798556994244,
+ "version": 1798557024142,
  "sellers": [
   {
    "id": "northline",
@@ -4467,7 +4467,7 @@
    "photos": [],
    "qcPhotos": [],
    "qc": 0,
-   "featured": false,
+   "featured": true,
    "createdAt": 1796814409565
   },
   {
@@ -4838,7 +4838,7 @@
    "kg": 0,
    "qcPhotos": [],
    "qc": 0,
-   "featured": false,
+   "featured": true,
    "buyUrl": "https://cssb.uy/2BpB",
    "createdAt": 1792351673401,
    "srcId": "yla:1789272943611",
@@ -4857,7 +4857,8 @@
     "https://raw.githubusercontent.com/flavianosz-studio/ylasport/main/media/1789272943611/1789272955509_7e2e70.jpg"
    ],
    "desc": "All Black, Burgundy/burgundy, Navy blue/navy",
-   "badge": "New, Sale!"
+   "badge": "New, Sale!",
+   "doppelUrl": ""
   },
   {
    "id": "pmve7wqbc",
