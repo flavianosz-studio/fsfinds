@@ -747,6 +747,7 @@ function parseLink(u){
 }
 const sourceUrl=(p,id)=>p==='Goofish'?`https://www.goofish.com/item?id=${id}`:p==='Taobao'?`https://item.taobao.com/item.htm?id=${id}`:p==='1688'?`https://detail.1688.com/offer/${id}.html`:`https://weidian.com/item.html?itemID=${id}`;
 
+function cssShop(shop,name,code){const id=String(shop);return 'https://www.cssbuy.com/shop/shopSearch?type=shop&search=&shopType=micro&shopInfo='+encodeURIComponent(JSON.stringify({name:name||'',shopId:'',url:'https://weidian.com/?userid='+id,image:'',rate:5,favoriteTime:'',source:'micro'}))+'&promotionCode='+encodeURIComponent(code);}
 class Component extends DCLogic {
   state={page:'home',prev:'home',cat:'all',homeCat:'all',query:'',sort:'featured',sellerFilter:'all',sellerId:null,productId:null,tool:'track',...fsParse(),
     favs:JSON.parse(localStorage.getItem('fsf_favs')||'[]'),favSellers:JSON.parse(localStorage.getItem('fsf_fav_sellers')||'[]'),user:null,auth:null,lang:(()=>{try{const u=localStorage.getItem('fsf_lang_user');if(u)return u;const g=fsGeo();return g&&g.cc==='US'?'en':'pt';}catch(e){return 'pt';}})(),aEmail:'',aPw:'',aBusy:false,aMsg:'',aErr:'',acctTab:'finds',recent:JSON.parse(localStorage.getItem('fsf_tracks')||'[]'),
@@ -890,7 +891,7 @@ class Component extends DCLogic {
     const shopTitle=st.cat==='all'?'All finds':CATS.find(c=>c[0]===st.cat)[1];
     const sObj=fsSellerFind(st.sellerId)||SELLERS[0];
     const sItems=PRODUCTS.filter(p=>p.seller===sObj.id);
-    const seller={...sObj,storeLink:(sObj.platform==='Weidian'&&sObj.shop)?`https://www.cssbuy.com/shop-micro-${sObj.shop}.html?promotionCode=${this.aff()}`:(sObj.storeUrl||`https://www.cssbuy.com/?promotionCode=${this.aff()}`),
+    const seller={...sObj,storeLink:(sObj.platform==='Weidian'&&sObj.shop)?cssShop(sObj.shop,sObj.name,this.aff()):(sObj.storeUrl||`https://www.cssbuy.com/?promotionCode=${this.aff()}`),
       trackStore:()=>fsTrack('store',{seller:sObj.id}),toggleSave:()=>this.toggleSellerFav(sObj.id),saveLabel:st.favSellers.includes(sObj.id)?'♥ Saved':'♡ Save seller',saveBg:st.favSellers.includes(sObj.id)?'#E5202F':'transparent',saveBorder:st.favSellers.includes(sObj.id)?'#E5202F':'#2A2A30',facts:[{k:'Rating',v:'★ '+sObj.rating},{k:'Finds',v:String(sItems.length)},{k:'Platform',v:sObj.platform},{k:'Ships in',v:sObj.ship},{k:'Partner since',v:sObj.since}]};
     const pObj=PRODUCTS.find(p=>p.id===st.productId)||PRODUCTS[0];
     const pc=this.card(pObj),pFav=st.favs.includes(pObj.id),pSeller=sellerOf(pObj.seller);
