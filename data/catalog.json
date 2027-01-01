@@ -1,5 +1,5 @@
 {
- "version": 1798557538496,
+ "version": 1798814816093,
  "sellers": [
   {
    "id": "northline",
@@ -4941,5 +4941,83 @@
    "badge": "New,SALE"
   }
  ],
- "settings": {}
+ "settings": {
+  "bio": {
+   "handle": "@fsfindsz",
+   "tagline": "Achados verificados da China · CSSBuy",
+   "taglineEn": "Verified finds from China · CSSBuy",
+   "verified": true,
+   "photo": "",
+   "cards": [
+    {
+     "id": "cssbuy",
+     "title": "Crie sua conta grátis na CSSBuy e ganhe cupons",
+     "titleEn": "Sign up free on CSSBuy and get coupons",
+     "url": "https://cssbuy.com/fsfinds",
+     "icon": "cssbuy",
+     "sub": "R$ 500 em cupons + 10% de desconto no frete",
+     "subEn": "US$100 in coupons + 10% off shipping",
+     "hl": true
+    },
+    {
+     "id": "whatsapp",
+     "title": "achados e drops direto no celular",
+     "titleEn": "new finds and drops on your phone",
+     "url": "https://chat.whatsapp.com/CAzRgZ1ETAiFYVlDqVAru7",
+     "icon": "whatsapp",
+     "lead": "Grupo no WhatsApp:",
+     "leadEn": "WhatsApp group:"
+    },
+    {
+     "id": "tutorial",
+     "title": "Aula: como importar da China, passo a passo",
+     "titleEn": "Free class: how to import from China, step by step",
+     "url": "https://www.youtube.com/watch?v=ucDZg8D5NOc&t=16s",
+     "icon": "play"
+    },
+    {
+     "id": "discord",
+     "title": "Entre na comunidade do Discord",
+     "titleEn": "Join the Discord community",
+     "url": "https://discord.gg/rWN9wENgXu",
+     "icon": "discord"
+    }
+   ],
+   "tools": [
+    {
+     "id": "site",
+     "title": "Todos os finds",
+     "titleEn": "Every find",
+     "url": "./shop",
+     "icon": "shop"
+    },
+    {
+     "id": "qc",
+     "title": "Fotos de QC",
+     "titleEn": "QC photos",
+     "url": "https://www.fsfinds.com/tools/qc",
+     "icon": "camera"
+    },
+    {
+     "id": "track",
+     "title": "Rastrear pacote",
+     "titleEn": "Track package",
+     "url": "https://www.fsfinds.com/tools/tracker",
+     "icon": "box"
+    }
+   ],
+   "sellers": [
+    {
+     "id": "sinor-store",
+     "title": "Sinor Store",
+     "titleEn": "",
+     "sub": "Weidian",
+     "subEn": "",
+     "url": "https://shop1828084962.v.weidian.com/?userid=1828084962&wfr=wx&spider_token=c061",
+     "img": "assets/sinor-store.png"
+    }
+   ],
+   "hideSellers": []
+  }
+ }
 }
